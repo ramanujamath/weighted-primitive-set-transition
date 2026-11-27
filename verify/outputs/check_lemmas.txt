@@ -1,0 +1,87 @@
+# Closed-form lemmas
+== Section 3: weighted prime estimates ==
+[PASS] Table 2: sum_(j<=12) u_2^j/j! > 2, so log 2 < 7/10  (2.01375)
+[PASS] Table 2: sum_(j<=12) u_3^j/j! > 3, so log 3 < 11/10  (3.00417)
+[PASS] Table 2: sum_(j<=12) u_5^j/j! > 5, so log 5 < 13/8  (5.07842)
+[PASS] Table 2: sum_(j<=12) u_7^j/j! > 7, so log 7 < 2  (7.38905)
+[PASS] Table 2: sum_(j<=12) u_11^j/j! > 11, so log 11 < 5/2  (12.18246)
+[PASS] Table 2: sum_(j<=12) u_13^j/j! > 13, so log 13 < 13/5  (13.46369)
+[PASS] Table 2: sum_(j<=12) u_17^j/j! > 17, so log 17 < 3  (20.08521)
+[PASS] Table 2: sum_(j<=12) u_19^j/j! > 19, so log 19 < 3  (20.08521)
+[PASS] Lemma 3.4: S_{6/5} < 3/2 (exact rational bound)  (bound = 1.494402)
+[PASS] Lemma 3.4: F decreasing on [17,oo) (needs log 17 > 2)
+[PASS] Thm 3.5: c = (log 2)/2 > 1/3
+[PASS] Thm 3.5: (9/10)^5 < 2/3
+[PASS] Table 3, p=2: 2log p/log 2 <= 2 and h(X)-e(p)-1/(25p) = 13/600  (computed 13/600)
+[PASS] Table 3, p=3: 2log p/log 2 <= 4 and h(X)-e(p)-1/(25p) = 31/12960  (computed 31/12960)
+[PASS] Table 3, p=5: 2log p/log 2 <= 6 and h(X)-e(p)-1/(25p) = 953/99750  (computed 953/99750)
+[PASS] Table 3, p=7: 2log p/log 2 <= 6 and h(X)-e(p)-1/(25p) = 2273/76125  (computed 2273/76125)
+[PASS] Table 3, p=11: 2log p/log 2 <= 8 and h(X)-e(p)-1/(25p) = 1811/80850  (computed 1811/80850)
+[PASS] Table 3, p=13: 2log p/log 2 <= 8 and h(X)-e(p)-1/(25p) = 1543/57525  (computed 1543/57525)
+[PASS] Thm 3.5: 28/45 - 5/12 = 37/180 > 1/25
+[PASS] Thm 3.5: log_2 p <= sqrt p for p >= 16 (equality at 16; derivatives compare once sqrt p >= 2/log 2)
+== Section 4: sign of b_z ==
+[PASS] Lemma B.1: 577/1000 < gamma < 578/1000  ([5.772073316515e-1, 5.772568366020e-1])
+[PASS] Thm 4.1: gamma - log 2 < 0
+== Lemma 6.7 and Appendix B ==
+[PASS] Lemma 6.7: 2(2/15)^(46/25)/((1-z/2)(1-z/3)(1-z/5)) > 5/2 at z=46/25
+[PASS] Lemma 6.7: log(2/15) > -3 and 25/4 - 3 > 0 (monotonicity of that bound)
+[PASS] Lemma 6.7: log 3 > 109/100
+[PASS] Lemma 6.7: 109^46 * 6^25 > 100^46 * 7^25, so (log 3)^z > 7/6
+[PASS] Lemma 6.7: psi(3) = 3/2 - gamma < 93/100
+[PASS] Lemma 6.7: 1/Gamma(1+46/25) < exp((93/100)(4/25))/2 < 1161/2000  ([5.802204389116e-1, 5.802204389116e-1])
+[PASS] Lemma 6.7: the bound 1/Gamma(1+46/25) < 1161/2000 is true
+[PASS] Lemma 6.7: G(46/25) < 1161 E_N/(2000(1-delta)) < 1369/500  ([2.737772459630e+0, 2.737772459630e+0])
+[PASS] Lemma 6.7: 1369/500 < sum_(p<=10^4) w(p) <= P(46/25)  ([2.739194690697e+0, 2.739194690697e+0])
+[PASS] Lemma 6.7: P(37/20) < 139/50 (head + Rosser-Schoenfeld tail (B.2))  (upper bound 2.77626621)
+[PASS] Lemma 6.7: G(37/20) > 139/50 (factors through 97, Gamma(1+z) <= 2^(z-1))  ([2.785014672466e+0, 2.785014672466e+0])
+[PASS] Lemma 6.7: Gamma(1+z) <= 2^(z-1) for 1<=z<=2 (log-convexity; endpoints)  (Gamma(2)=1, Gamma(3)=2)
+[PASS] Lemma 6.7: -log log 2 < 1/2
+[PASS] Lemma 6.7: 25/4 - 2 - 25/46 - 1/2 = 295/92 > 3
+== Lemma B.1: bounds for log Gamma near 3 ==
+[PASS] 922/1000 < psi(3) < 923/1000
+[PASS] sum_(j=3)^10 1/j^2 + 1/11 > 39/100
+[PASS] psi'(11/4) <= 1/x^2 + 1/x = 60/121 < 1/2
+[PASS] (B.3) and (B.4) hold at 40 sample points (consistency check)
+== Lemma C.1 (Table 6): C(z) = G(z)(log 2)^z ==
+[PASS] Table 6: C < 673/1000 at z=6/5 and z=5/4 by (C.2)  (max endpoint bound 0.672511)
+[PASS] Table 6: C < 668/1000 at z=5/4 and z=13/10 by (C.2)  (max endpoint bound 0.667614)
+[PASS] Table 6: C < 668/1000 at z=13/10 and z=27/20 by (C.2)  (max endpoint bound 0.667625)
+[PASS] Table 6: C < 674/1000 at z=27/20 and z=7/5 by (C.2)  (max endpoint bound 0.673609)
+[PASS] Table 6: C < 685/1000 at z=7/5 and z=29/20 by (C.2)  (max endpoint bound 0.684649)
+[PASS] Table 6: C < 702/1000 at z=29/20 and z=3/2 by (C.2)  (max endpoint bound 0.701978)
+[PASS] Table 6: C < 728/1000 at z=3/2 and z=31/20 by (C.2)  (max endpoint bound 0.727390)
+[PASS] Table 6: C < 764/1000 at z=31/20 and z=8/5 by (C.2)  (max endpoint bound 0.763605)
+[PASS] Table 6: C < 815/1000 at z=8/5 and z=33/20 by (C.2)  (max endpoint bound 0.814915)
+[PASS] Table 6: C < 889/1000 at z=33/20 and z=17/10 by (C.2)  (max endpoint bound 0.888504)
+[PASS] Table 6: C < 998/1000 at z=17/10 and z=7/4 by (C.2)  (max endpoint bound 0.997334)
+[PASS] Lemma C.1: psi'(2) = zeta(2)-1 < 1 (convexity of log C)  (pi^2/6 - 1 = 0.6449...)
+== Lemma C.2 ==
+[PASS] Lemma C.2: C(44/25) > 101/100  ([1.017241945278e+0, 1.017241945278e+0])
+== Proposition 6.10 ==
+[PASS] log log 2 > -1/2
+[PASS] 44/25 < 46/25 (the window sigma < z <= beta is nonempty)
+== Theorem 6.8 arithmetic ==
+[PASS] (z/3)/(7/6) / (5/2) = 4z/35
+[PASS] 2 - z(2/3 - 4/35) = 2 - 58z/105
+[PASS] 2 - 58(46/25)/105 = 1 - 43/2625
+== Initial t-intervals in Appendices A, C, D ==
+[PASS] 2^(-1/16) > 19/20 and 3^(-1/16) > 9/10
+[PASS] log 2 > 2/3
+[PASS] R'(t) = 2 - 2^(-t) log 2 <= 2 - (19/20)(2/3) = 41/30 on [0,1/16]
+[PASS] sum over odd p<=31 of p log p/((p-2)(p-1)) < 6 (with the stated log bounds)  (5.85600)
+[PASS] Lemma A.3 / proof of Lemma 6.6: (log F_ab)' > 0 on [0,1/16] for a >= 46/25  (0.93101)
+[PASS] App. A: (3-b)/(3-b x_3) >= 1/(3-2*9/10) = 5/6
+[PASS] Lemma A.3 / App. C: (log F_{17/10,7/4})' > 323/3080 > 0 on [0,1/16]  (323/3080)
+[PASS] Lemma A.3 / App. D: (log F_ab)' > 4643/20250 > 0 on [0,1/16] for [a,b] in [7/4,46/25]  (4643/20250)
+[PASS] App. C: (128/129 prod (p-1)/(p-63/64))^(7/4) > 9/10
+[PASS] App. C: 1 - 4/256 = 63/64 and 2/256 + 1 = 129/128
+[PASS] lambda_0 = 1386294/10^6 < log 4 (grid tail bound)
+[PASS] lambda_0 = 3465735/10^6 < log 32 (grid tail bound)
+== Rigorous enclosures of beta and sigma ==
+[PASS] P - G > 0 at 921/500 and < 0 at 4609/2500, so beta in (1.842, 1.8436)  ([9.188084802018e-3, 1.447812340983e-2] / [-1.214341117228e-2, -6.864929236252e-3])
+[PASS] C(z) < 1 at 2189/1250 and > 1 at 8757/5000, so sigma in (1.7512, 1.7514)  ([9.997766655397e-1, 9.999300049753e-1] / [1.000317162767e+0, 1.000470620152e+0])
+[PASS] C(7/4) < 1 (direct enclosure)  ([9.965536088560e-1, 9.967062445245e-1])
+C* (Corollary 6.9) ~ 0.378691  (primes up to 10^4)
+
+failures: 0

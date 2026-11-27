@@ -1,0 +1,97 @@
+\section{Divisibility flows}\label{sec:flows}
+
+This section collects the bookkeeping used in every upper bound of the paper.
+The idea is to start with a weight on the integers, let each integer pass its
+weight down to its divisors according to fixed proportions, and compare what
+arrives at each integer with what it started with.
+
+\subsection{Flows and the budget identity}
+
+Let $V$ be either $\N$ or $\{2,3,\dots\}$. A \emph{transition rule} on $V$ is a
+function $T:V\times V\to[0,1]$ such that $T(n,m)>0$ only when $m$ is a proper
+divisor of $n$. We call $n$ \emph{terminal} if $T(n,m)=0$ for all $m$, and we
+require
+\[
+  \sum_{m\in V}T(n,m)=1\qquad\text{for every non-terminal }n\in V.
+\]
+Given a function $W:V\to[0,\infty)$, the \emph{incoming mass} at $m\in V$ is
+\[
+  I_W(m)=\sum_{n\in V}W(n)\,T(n,m)\in[0,\infty].
+\]
+We call $W$ \emph{invariant} if $I_W(m)=W(m)$ for every $m\in V$.
+
+For a set $A\subseteq V$, its \emph{divisor closure} $\Div_V(A)$ is the set of
+all $d\in V$ that divide some member of $A$.
+
+\begin{lemma}[Budget identity]\label{lem:budget}
+Let $T$ be a transition rule on $V$ with set of terminal vertices
+$\mathcal T$, let $W:V\to[0,\infty)$, and let $A\subseteq V$ be a finite
+primitive set with divisor closure $D=\Div_V(A)$. Then
+\[
+  \sum_{n\in D\setminus\mathcal T}W(n)\;\le\;\sum_{m\in D\setminus A}I_W(m).
+\]
+\end{lemma}
+
+\begin{proof}
+$D$ is finite, and every divisor in $V$ of a member of $D$ lies in $D$.
+Consider the finite sum $\Sigma=\sum_{n,m\in D}W(n)T(n,m)$. Summing first over
+$m$, each non-terminal $n\in D$ contributes $W(n)$, because all of its
+transitions stay inside $D$; terminal vertices contribute nothing. Hence
+$\Sigma=\sum_{n\in D\setminus\mathcal T}W(n)$. Summing first over $n$ instead,
+the inner sum at $m$ is at most $I_W(m)$. Moreover it is zero when $m\in A$:
+a transition $n\to m$ with $n\in D$ means that $m$ is a proper divisor of $n$,
+and $n$ divides some $a\in A$, so $m$ would be a proper divisor of $a$,
+contradicting primitivity. This gives the inequality.
+\end{proof}
+
+The most common use is the following.
+
+\begin{corollary}\label{cor:invariant-budget}
+Let $T$ be a transition rule on $\N$ whose only terminal vertex is $1$, and let
+$W\ge0$ satisfy $I_W(m)\le W(m)$ for every $m\ge2$ and $I_W(1)\le W(1)$. Then
+\[
+  \sum_{a\in A}W(a)\le W(1)\qquad\text{for every primitive }A\subseteq\{2,3,\dots\}.
+\]
+\end{corollary}
+
+\begin{proof}
+For finite $A$, \cref{lem:budget} gives
+$\sum_{n\in D\setminus\{1\}}W(n)\le\sum_{m\in D\setminus A}W(m)$, and
+$1\in D\setminus A$. Cancelling the terms for $m\in D\setminus(A\cup\{1\})$
+leaves $\sum_{a\in A}W(a)\le W(1)$. For infinite $A$, apply this to
+$A\cap[2,N]$ and let $N\to\infty$.
+\end{proof}
+
+\subsection{The two transition rules}
+
+Since $\sum_{q\mid n}\Lambda(q)=\log n$ for every $n\ge2$ (the sum is over
+prime powers $q$ dividing $n$), the following defines a transition rule on
+$\N$ whose only terminal vertex is $1$:
+\begin{equation}\label{eq:T0}
+  T_0(n,n/q)=\frac{\Lambda(q)}{\log n}\qquad(n\ge2,\ q\mid n,\ q>1),
+\end{equation}
+with all other entries zero. We call it the \emph{plain flow}.
+
+In \cref{sec:primes} we use instead a rule on $\{2,3,\dots\}$ in which the
+primes are terminal; it is the ``prime-absorbing'' flow of
+\cite[Section~5.1]{AlexeevEtAl}. For composite $n$ that is not a prime power,
+$T(n,n/q)=\Lambda(q)/\log n$ for prime powers $q\mid n$ with $q<n$ (so
+$n/q\ge2$). For a prime power $n=p^k$ with $k\ge2$,
+\begin{equation}\label{eq:T}
+  T(p^k,p)=\frac2k,\qquad T(p^k,p^{k-j})=\frac1k\quad(1\le j\le k-2).
+\end{equation}
+All other entries are zero; in particular primes have no outgoing
+transitions. Each composite row sums to $1$. Compared with $T_0$, the mass
+that $T_0$ would send from $p^k$ to $1$ is sent to $p$ instead.
+
+\subsection{A von Mangoldt estimate}
+
+We use the following bound of Alexeev and coauthors \cite[Lemma~3.2]{AlexeevEtAl}:
+\begin{equation}\label{eq:vM}
+  \cL(t):=\sum_{q\ge2}\frac{\Lambda(q)}{q^{1+t}}\le\frac{\log2}{2^t-1}\qquad(t>0).
+\end{equation}
+Put $c_0=\tfrac12\log2$. The inequality $e^u-1\ge ue^{u/2}$ (valid for $u\ge0$)
+with $u=t\log2$ turns this into
+\begin{equation}\label{eq:vM2}
+  \cL(t)\le\frac{e^{-c_0t}}{t}\qquad(t>0).
+\end{equation}

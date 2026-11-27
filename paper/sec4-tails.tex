@@ -1,0 +1,298 @@
+\section{Invariant weights and restricted tails}\label{sec:tails}
+
+The prime estimates of \cref{sec:primes} only reach $z\le6/5$. For the whole
+interval $(0,2)$ we need to know how much weight a primitive set can carry on
+large integers. We answer this by constructing an invariant weight for the
+plain flow $T_0$ and comparing it with $w_z$. We then modify the construction
+so that it vanishes on the multiples of finitely many prescribed integers.
+
+\subsection{An invariant weight}
+
+For $0<z<2$ and $x\ge2$ let
+\[
+  M_z(x)=\sup\{f_z(A):A\subseteq[x,\infty)\text{ primitive}\},
+\]
+the largest weight of a primitive set of integers that are at least $x$.
+
+\begin{theorem}\label{thm:tail}
+For each fixed $z\in(0,2)$,
+\[
+  G(z)\le M_z(x)\le G(z)+O_z\Bigl(\frac1{\log x}\Bigr)\qquad(x\to\infty).
+\]
+Moreover, for each fixed $z\in[3/2,2)$ there is $X_z$ such that $M_z(x)=G(z)$
+for all $x\ge X_z$. (This is an equality of suprema; it does not say that the
+supremum is attained.)
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  Z_z(s)=\sum_{n\ge1}\frac{z^{\Omega(n)}}{n^s}=\prod_p\Bigl(1-\frac z{p^s}\Bigr)^{-1}\qquad(s>1),
+\]
+and define $V_z(1)=1$ and
+\begin{equation}\label{eq:V}
+  V_z(n)=z^{\Omega(n)}\log n\int_1^\infty\frac{n^{-s}}{Z_z(s)}\,ds\qquad(n\ge2).
+\end{equation}
+The integrals converge because $Z_z(s)\ge1$. We show that $V_z$ is invariant
+for the plain flow \eqref{eq:T0}. Complete multiplicativity of
+$n\mapsto z^{\Omega(n)}$ gives, by logarithmic differentiation of the Euler
+product,
+\[
+  -\frac{Z_z'(s)}{Z_z(s)}=\sum_{q\ge2}\frac{z^{\Omega(q)}\Lambda(q)}{q^s}.
+\]
+For $m\ge2$, interchanging sum and integral and then integrating by parts,
+\[
+  I_{V_z}(m)=\sum_{q\ge2}V_z(mq)\frac{\Lambda(q)}{\log mq}
+  =z^{\Omega(m)}\int_1^\infty m^{-s}\,\frac{-Z_z'(s)}{Z_z(s)^2}\,ds
+  =z^{\Omega(m)}\log m\int_1^\infty\frac{m^{-s}}{Z_z(s)}\,ds=V_z(m).
+\]
+The boundary terms vanish because $Z_z(s)\to\infty$ as $s\downarrow1$ and
+$m^{-s}\to0$ as $s\to\infty$. At $m=1$ the same computation gives
+$\int_1^\infty d(1/Z_z)=1=V_z(1)$, because $Z_z(s)\to1$ as $s\to\infty$. By
+\cref{cor:invariant-budget},
+\begin{equation}\label{eq:V-budget}
+  \sum_{a\in A}V_z(a)\le1\qquad\text{for every primitive }A.
+\end{equation}
+For $z=1$ this weight is the one in \cite[Example~2.8]{AlexeevEtAl}.
+
+To compare $V_z$ with $w_z$, factor $Z_z(s)=\zeta(s)^zE_z(s)$ with
+\[
+  E_z(s)=\prod_p\frac{(1-p^{-s})^z}{1-zp^{-s}}.
+\]
+For fixed $z<2$ this product is analytic and nonzero near $s=1$ (powers are
+taken with their positive real values for real arguments), and
+$G(z)=E_z(1)/\Gamma(1+z)$. Put
+\[
+  b_z=z\gamma+\frac{E_z'(1)}{E_z(1)}.
+\]
+From the Laurent expansion $\zeta(1+t)=t^{-1}+\gamma+O(t)$,
+\[
+  \frac1{Z_z(1+t)}=\frac{t^z}{E_z(1)}\bigl(1-b_zt+O_z(t^2)\bigr)\qquad(t\to0^+).
+\]
+Substituting $s=1+t$ in \eqref{eq:V} and writing $L=\log n$,
+\begin{equation}\label{eq:V-ratio}
+  \frac{V_z(n)}{w_z(n)}=L^{z+1}\int_0^\infty\frac{e^{-Lt}}{Z_z(1+t)}\,dt,
+\end{equation}
+and integrating the expansion term by term gives
+\begin{equation}\label{eq:V-expansion}
+  V_z(n)=\frac{w_z(n)}{G(z)}\Bigl(1-\frac{(z+1)b_z}{\log n}+O_z\Bigl(\frac1{(\log n)^2}\Bigr)\Bigr).
+\end{equation}
+To justify the error term, split the integral at a small fixed $t_0>0$. On
+$(0,t_0)$ the $O(t^2)$ term contributes $O_z(L^{-z-3})$ to the integral, hence
+$O_z(L^{-z-2})$ after multiplying by $L$, which is $O_z(L^{-2})$ relative to
+$w_z(n)/G(z)$. On $(t_0,\infty)$ we have $1/Z_z\le1$, so that part is
+exponentially small in $L$.
+
+Combining \eqref{eq:V-budget} and \eqref{eq:V-expansion} gives the upper bound
+for $M_z(x)$. For the lower bound, every member of $\Nk_k$ is at least $2^k$,
+so \eqref{eq:layer-limit} gives $M_z(x)\ge G(z)$ for every fixed $x$.
+
+Finally, logarithmic differentiation of the Euler product gives
+\begin{equation}\label{eq:bz}
+  \frac{b_z}{z}=\gamma-(z-1)\sum_p\frac{\log p}{(p-1)(p-z)}.
+\end{equation}
+If $3/2\le z<2$, all terms of the sum are positive and the term at $p=2$ alone
+gives
+\[
+  \frac{b_z}{z}\le\gamma-\frac{(z-1)\log2}{2-z}\le\gamma-\log2<0.
+\]
+Then \eqref{eq:V-expansion} shows $G(z)V_z(n)\ge w_z(n)$ for all sufficiently
+large $n$, and \eqref{eq:V-budget} gives $M_z(x)\le G(z)$ beyond that point.
+\end{proof}
+
+\begin{remark}\label{rem:z0}
+The range $z\ge3/2$ can be enlarged. For $1<z<2$ the right side of
+\eqref{eq:bz} is continuous and strictly decreasing (the derivative of
+$(z-1)/(p-z)$ is $(p-1)/(p-z)^2>0$); it equals $\gamma>0$ at $z=1$ and tends to
+$-\infty$ as $z\to2$. Hence there is a unique $z_0\in(1,3/2)$ with $b_{z_0}=0$
+(numerically $z_0\approx1.346$), and the same argument gives $M_z(x)=G(z)$ for
+large $x$ whenever $z_0<z<2$. We do not know whether $z_0$ is the true
+threshold for this property.
+\end{remark}
+
+\subsection{Recovering a finite core}
+
+The next construction keeps a prescribed finite primitive set and adds an
+almost-prime layer from which all its multiples have been removed. It gives
+the lower bound that will match the tail estimate.
+
+\begin{proposition}\label{prop:core}
+Let $0<z<2$ and let $B$ be a finite primitive set. Then
+\begin{equation}\label{eq:core}
+  U(z)\ge f_z(B)+G(z)\kappa_z(B).
+\end{equation}
+In particular, for a finite set $\Q$ of primes,
+\[
+  U(z)\ge\sum_{p\in\Q}\frac{z}{p(\log p)^z}+G(z)\prod_{p\in\Q}\Bigl(1-\frac zp\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For $k>\max_{b\in B}\Omega(b)$ (any $k\ge1$ if $B=\emptyset$) let
+\[
+  A_k=B\cup\{n\in\Nk_k:b\nmid n\text{ for all }b\in B\}.
+\]
+$A_k$ is primitive: each part is primitive; a member of the layer cannot
+divide a member of $B$, because it has more prime factors; and members of $B$
+do not divide members of the layer by construction.
+
+Fix $d\ge1$ with $r=\Omega(d)$. The multiples of $d$ in $\Nk_k$ are the numbers
+$dm$ with $m\in\Nk_{k-r}$, and $w_z(dm)=(z^r/d)\,w_z(m)\,(\log m/\log dm)^z$.
+Since $m\ge2^{k-r}$, the last factor is $1+O_{d,z}(1/k)$ uniformly in $m$.
+The layer sums are bounded and tend to $G(z)$, so
+\[
+  \lim_{k\to\infty}\sum_{\substack{n\in\Nk_k\\ d\mid n}}w_z(n)=\frac{z^{\Omega(d)}}{d}\,G(z).
+\]
+Inclusion--exclusion over the finitely many conditions $b\mid n$ ($b\in B$),
+using that $n$ is divisible by every member of $S$ exactly when $\lcm(S)\mid n$,
+now gives $f_z(A_k)\to f_z(B)+G(z)\kappa_z(B)$. Since $U(z)\ge f_z(A_k)$, this
+proves \eqref{eq:core}. When $B=\Q$ consists of primes, $\kappa_z(\Q)$ factors
+as the stated product.
+\end{proof}
+
+\subsection{Avoiding finitely many divisors}
+
+For a finite set $B\subseteq\{2,3,\dots\}$, not necessarily primitive, let
+\[
+  \D_B=\{n\in\N:b\nmid n\text{ for every }b\in B\},
+\]
+the integers that are multiples of no member of $B$. This set contains every
+divisor of each of its members. Define the restricted tail supremum
+\[
+  M_{z,B}(x)=\sup\{f_z(A):A\subseteq\D_B\cap[x,\infty)\text{ primitive}\}\qquad(x\ge2).
+\]
+
+\begin{theorem}[Restricted tails]\label{thm:restricted-tail}
+Let $B\subseteq\{2,3,\dots\}$ be finite and let $J\subset(0,2)$ be a compact
+interval. Uniformly for $z\in J$, as $x\to\infty$,
+\[
+  G(z)\kappa_z(B)\le M_{z,B}(x)\le G(z)\kappa_z(B)+O_{B,J}\Bigl(\frac1{\log x}\Bigr).
+\]
+The lower bound holds for every $x\ge2$.
+\end{theorem}
+
+The proof builds an invariant weight that lives on $\D_B$. Following the
+probabilistic viewpoint of \cite[Section~10.2]{AlexeevEtAl}, we attach to each
+integer the probability that a random multiple of it stays in $\D_B$; only the
+finitely many primes dividing members of $B$ matter.
+
+\begin{lemma}\label{lem:avoid}
+Fix $z\in(0,2)$ and a finite set $B\subseteq\{2,3,\dots\}$, and let $\Q_B$ be
+the set of primes dividing members of $B$. For $p\in\Q_B$ and $s>1$ put
+\[
+  r_p=\frac zp,\qquad u_p(s)=\frac z{p^s},
+\]
+and let $Y_{p,s}$ be independent random variables with values in
+$\{0,1,2,\dots\}$ and
+\[
+  \Pr(Y_{p,s}=0)=\frac{1-r_p}{1-u_p(s)},\qquad
+  \Pr(Y_{p,s}=k)=\frac{(1-r_p)(r_p-u_p(s))\,r_p^{k-1}}{1-u_p(s)}\quad(k\ge1).
+\]
+Put $Y_s=\prod_{p\in\Q_B}p^{Y_{p,s}}$ and
+\[
+  h_{z,B}(s,n)=\Pr\bigl(nY_s\in\D_B\bigr)\qquad(n\in\N);
+\]
+for $B=\emptyset$ take $Y_s=1$, so $h_{z,\emptyset}=1$. Then
+$0\le h_{z,B}\le1$, and $h_{z,B}(s,n)=0$ for $n\notin\D_B$. Moreover:
+\begin{align}
+  \frac{\partial}{\partial s}h_{z,B}(s,n)&=\sum_{q\ge2}\frac{z^{\Omega(q)}\Lambda(q)}{q^s}
+  \bigl(h_{z,B}(s,nq)-h_{z,B}(s,n)\bigr),\label{eq:h-ode}\\
+  0\le1-h_{z,B}(1+t,n)&\le t\sum_{p\in\Q_B}\frac{z\log p}{p-z}\qquad(n\in\D_B,\ t>0),\label{eq:h-near1}\\
+  \lim_{s\to\infty}h_{z,B}(s,1)&=\kappa_z(B).\label{eq:h-infty}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $0<u_p(s)<r_p<1$, the probabilities are nonnegative, and they add up to
+$1$. The probability generating function is
+\[
+  F_{p,s}(v)=\E\bigl[v^{Y_{p,s}}\bigr]=\frac{1-r_p}{1-u_p(s)}\cdot\frac{1-u_p(s)v}{1-r_pv}\qquad(0\le v\le1),
+\]
+and logarithmic differentiation gives
+\[
+  \frac{\partial}{\partial s}F_{p,s}(v)=F_{p,s}(v)\,\log p\sum_{j\ge1}u_p(s)^j(v^j-1).
+\]
+Comparing coefficients of powers of $v$, this says that for every bounded
+function $\phi$ on $\{0,1,2,\dots\}$,
+\[
+  \frac{\partial}{\partial s}\E\bigl[\phi(Y_{p,s})\bigr]
+  =\log p\sum_{j\ge1}u_p(s)^j\Bigl(\E\bigl[\phi(Y_{p,s}+j)\bigr]-\E\bigl[\phi(Y_{p,s})\bigr]\Bigr),
+\]
+and $u_p(s)^j\log p=z^{\Omega(p^j)}\Lambda(p^j)p^{-js}$. Applying this to the bounded function
+$\mathbf 1[nY_s\in\D_B]$, one prime at a time, and multiplying over the finite set $\Q_B$ gives
+\eqref{eq:h-ode}; the series converge absolutely, which justifies the
+manipulations. Prime powers $q$ of primes outside $\Q_B$ contribute nothing,
+because multiplying by them does not change membership in $\D_B$.
+
+If $n\in\D_B$ then $Y_s=1$ implies $nY_s\in\D_B$. The union bound and
+$1-p^{-t}\le t\log p$ give
+\[
+  1-h_{z,B}(1+t,n)\le\sum_{p\in\Q_B}\Pr(Y_{p,1+t}\ge1)
+  =\sum_{p\in\Q_B}\frac{r_p-u_p(1+t)}{1-u_p(1+t)}\le t\sum_{p\in\Q_B}\frac{z\log p}{p-z},
+\]
+which is \eqref{eq:h-near1}, uniformly in $n$.
+
+As $s\to\infty$, $Y_{p,s}$ converges in distribution to a geometric variable
+with $\Pr(Y=k)=(1-r_p)r_p^k$, so that $\Pr(Y\ge k)=r_p^k$. For the limiting
+product $Y_\infty$ and every $d$ composed of primes in $\Q_B$,
+$\Pr(d\mid Y_\infty)=\prod_{p\mid d}r_p^{v_p(d)}=z^{\Omega(d)}/d$, where $v_p(d)$
+is the exponent of $p$ in $d$. Inclusion--exclusion gives \eqref{eq:h-infty};
+this is the probabilistic description of $\kappa_z(B)$ in \cref{sec:intro}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:restricted-tail}]
+For $s>1$ and $n\in\N$ set $\mu_z(s,n)=z^{\Omega(n)}n^{-s}/Z_z(s)$, and define
+\begin{equation}\label{eq:W}
+  W_{z,B}(1)=\kappa_z(B),\qquad
+  W_{z,B}(n)=\log n\int_1^\infty\mu_z(s,n)\,h_{z,B}(s,n)\,ds\quad(n\ge2).
+\end{equation}
+These weights are nonnegative, vanish outside $\D_B$, and satisfy
+$W_{z,B}(n)\le V_z(n)$ for $n\ge2$. Since
+$\partial_s\mu_z(s,n)=\mu_z(s,n)\bigl(-\log n+\sum_{q\ge2}z^{\Omega(q)}\Lambda(q)q^{-s}\bigr)$,
+combining with \eqref{eq:h-ode} the terms containing $h_{z,B}(s,n)$ cancel, and
+using $\mu_z(s,nq)=\mu_z(s,n)z^{\Omega(q)}q^{-s}$ we get
+\begin{equation}\label{eq:W-ode}
+  \frac{\partial}{\partial s}\bigl(\mu_zh_{z,B}\bigr)(s,n)
+  =-\log n\,\mu_z(s,n)h_{z,B}(s,n)+\sum_{q\ge2}\Lambda(q)\,\mu_z(s,nq)\,h_{z,B}(s,nq).
+\end{equation}
+The function $s\mapsto\mu_z(s,n)h_{z,B}(s,n)$ tends to $0$ as $s\downarrow1$,
+because $Z_z(s)\to\infty$ and $h_{z,B}\le1$. As $s\to\infty$ it tends to $0$
+for $n>1$ and to $\kappa_z(B)$ for $n=1$, by \eqref{eq:h-infty}. Integrating \eqref{eq:W-ode}
+over $s\in(1,\infty)$ and interchanging sum and integral gives
+\[
+  \sum_{q\ge2}W_{z,B}(nq)\frac{\Lambda(q)}{\log nq}=W_{z,B}(n)\qquad(n\ge1).
+\]
+So $W_{z,B}$ is invariant for $T_0$, with weight $\kappa_z(B)$ at $1$. By
+\cref{cor:invariant-budget},
+\begin{equation}\label{eq:W-budget}
+  \sum_{a\in A}W_{z,B}(a)\le\kappa_z(B)\qquad(A\subseteq\D_B\text{ primitive}).
+\end{equation}
+
+Now compare $W_{z,B}$ with $w_z$. On a compact interval $J\subset(0,2)$ the
+product $E_z(s)$ and its derivatives are uniformly bounded near $s=1$ (the
+factor at $p=2$ causes no trouble because $\max J<2$). Hence for some fixed
+$t_0>0$,
+\[
+  \frac1{Z_z(1+t)}=\frac{t^z}{E_z(1)}\bigl(1+O_J(t)\bigr)\qquad(0<t<t_0,\ z\in J),
+\]
+and \eqref{eq:h-near1} gives $h_{z,B}(1+t,n)=1+O_{B,J}(t)$ uniformly for
+$n\in\D_B$. With $L=\log n$, substituting into \eqref{eq:W} as in
+\eqref{eq:V-ratio},
+\[
+  \frac{W_{z,B}(n)}{w_z(n)}=L^{z+1}\int_0^\infty\frac{e^{-Lt}h_{z,B}(1+t,n)}{Z_z(1+t)}\,dt
+  =\frac1{G(z)}+O_{B,J}(L^{-1}).
+\]
+Here the error from $(0,t_0)$ is at most a constant times
+$L^{z+1}\int_0^\infty e^{-Lt}t^{z+1}\,dt=O_J(L^{-1})$, and the part from
+$(t_0,\infty)$ is exponentially small because $0\le h_{z,B}/Z_z\le1$. Since $G$
+is positive and continuous on $J$, it follows that
+\begin{equation}\label{eq:W-compare}
+  w_z(n)\le\bigl(G(z)+O_{B,J}(1/\log x)\bigr)W_{z,B}(n)\qquad(n\ge x,\ n\in\D_B,\ z\in J)
+\end{equation}
+for all large $x$, and \eqref{eq:W-budget} gives the upper bound.
+
+For the lower bound, the inclusion--exclusion computation in the proof of
+\cref{prop:core} gives $f_z(\Nk_k\cap\D_B)\to G(z)\kappa_z(B)$; that
+computation does not use primitivity of $B$. These sets are primitive and lie
+in $[2^k,\infty)$, so they give the lower bound for every fixed $x$.
+\end{proof}

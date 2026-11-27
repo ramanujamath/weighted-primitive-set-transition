@@ -1,0 +1,248 @@
+\section{The augmented functional}\label{sec:augmented}
+
+The construction of \cref{prop:core} and the bound of
+\cref{thm:restricted-tail} have the same main term $G(z)\kappa_z(\,\cdot\,)$.
+Putting them together turns the supremum $U(z)$ into an attained maximum of
+$H_z$, and shows that $H_z$ describes all limits of maximizing sequences.
+
+\begin{theorem}\label{thm:variational}
+The function $U$ is continuous on $(0,2)$. For each $0<z<2$,
+\begin{equation}\label{eq:variational}
+  U(z)=\max_{A\text{ primitive}}\bigl(f_z(A)+G(z)\kappa_z(A)\bigr)=\max_{A\text{ primitive}}H_z(A),
+\end{equation}
+and the maximum is attained, even for those $z$ at which no primitive set
+attains the supremum defining $U(z)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound for $H_z$.} For primitive $A$, apply \cref{prop:core} to
+$A\cap[2,N]$ and let $N\to\infty$. Since $f_z(A\cap[2,N])\uparrow f_z(A)$ and
+$\kappa_z(A\cap[2,N])\downarrow\kappa_z(A)$,
+\begin{equation}\label{eq:H-le-U}
+  H_z(A)\le U(z).
+\end{equation}
+
+\emph{A compactness estimate.} Suppose $z_j\to z\in(0,2)$, all $z_j$ lie in a
+compact interval $J\subset(0,2)$, and primitive sets $A_j$ converge locally to
+$A$. We claim
+\begin{equation}\label{eq:compactness}
+  \limsup_{j\to\infty}f_{z_j}(A_j)\le f_z(A)+G(z)\kappa_z(A).
+\end{equation}
+Fix a finite set $B\subseteq A$ and a number $x>\max B$. For large $j$ we have
+$B\subseteq A_j$, and then every member of $A_j$ larger than $x$ lies in
+$\D_B$ (it is larger than every $b\in B$, so primitivity forbids $b$ to divide
+it). By \cref{thm:restricted-tail},
+\[
+  f_{z_j}(A_j)\le f_{z_j}(A_j\cap[2,x])+G(z_j)\kappa_{z_j}(B)+O_{B,J}(1/\log x).
+\]
+Let $j\to\infty$ with $x$ fixed: the finite set $A_j\cap[2,x]$ becomes equal
+to $A\cap[2,x]$, and $f$, $G$ and $\kappa(B)$ (a polynomial in $z$) are
+continuous in $z$. So
+\[
+  \limsup_jf_{z_j}(A_j)\le f_z(A\cap[2,x])+G(z)\kappa_z(B)+O_{B,J}(1/\log x).
+\]
+Now let $x\to\infty$ with $B$ fixed, and finally let $B=A\cap[2,N]$ with
+$N\to\infty$. (Keeping $B$ fixed until $x\to\infty$ keeps the implied constant
+fixed.) This proves \eqref{eq:compactness}.
+
+\emph{Continuity.} $U(z)$ is the supremum of the continuous functions
+$z\mapsto f_z(B)$ over finite primitive sets $B$, so $U$ is lower
+semicontinuous. For upper semicontinuity at $z$, take $z_j\to z$ realizing
+$\limsup U(z_j)$, which is finite by \cite[Theorem~3]{Kucheriaviy}, and choose
+primitive $A_j$ with $f_{z_j}(A_j)\ge U(z_j)-1/j$. Passing to a locally
+convergent subsequence with limit $A$, \eqref{eq:compactness} and
+\eqref{eq:H-le-U} give $\limsup U(z_j)\le H_z(A)\le U(z)$.
+
+\emph{Attainment.} Repeat the last step with $z_j=z$ and $f_z(A_j)\to U(z)$.
+The limit $A$ satisfies $U(z)\le H_z(A)\le U(z)$.
+\end{proof}
+
+\subsection{The budget inequality and recovery sequences}
+
+\begin{lemma}\label{lem:budget-kappa}
+Let $0<z<2$, let $B\subseteq\{2,3,\dots\}$ be finite, and let $A\subseteq\D_B$ be
+primitive. Then
+\begin{equation}\label{eq:budget-kappa}
+  \sum_{a\in A}W_{z,B}(a)+\kappa_z(B\cup A)\le\kappa_z(B).
+\end{equation}
+In particular (take $B=\emptyset$)
+\begin{equation}\label{eq:budget-V}
+  \sum_{a\in A}V_z(a)+\kappa_z(A)\le1\qquad\text{for every primitive }A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $F\subseteq A$ be finite and $C=B\cup F$. Build the functions
+$h_{z,B}$ and $h_{z,C}$ of \cref{lem:avoid} from the same random variables
+$Y_{p,s}$ for $p\in\Q_C$. Primes outside $\Q_B$ do not affect membership in
+$\D_B$, and $\D_C\subseteq\D_B$, so $h_{z,C}\le h_{z,B}$ pointwise. Hence
+$W_{z,B}-W_{z,C}$ is a nonnegative invariant weight for $T_0$ with weight
+$\kappa_z(B)-\kappa_z(C)$ at $1$ (invariance may be subtracted termwise
+because both incoming sums are finite). On $F$ we have $W_{z,C}=0$, because
+$F\subseteq C$ and so $F\cap\D_C=\emptyset$. \Cref{cor:invariant-budget} gives
+$\sum_{a\in F}W_{z,B}(a)\le\kappa_z(B)-\kappa_z(B\cup F)$. Let $F=A\cap[2,N]$
+and $N\to\infty$.
+\end{proof}
+
+\begin{theorem}\label{thm:usc}
+The augmented functional has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $z_j\to z\in(0,2)$ and primitive sets $A_j$ converge locally to $A$,
+then $\limsup_jH_{z_j}(A_j)\le H_z(A)$. That is, $H$ is upper semicontinuous
+jointly in the parameter and the set.
+\item For fixed $z\in(0,2)$ and primitive $A$ there are primitive sets $C_N$ with
+\[
+  C_N\cap[2,N]=A\cap[2,N]\qquad\text{and}\qquad f_z(C_N)\to H_z(A).
+\]
+We call $(C_N)$ a \emph{recovery sequence} for $A$.
+\item For fixed $z$ and $A$,
+\[
+  H_z(A)=\lim_{N\to\infty}\ \sup\bigl\{f_z(C):C\text{ primitive},\ C\cap[2,N]=A\cap[2,N]\bigr\}.
+\]
+Equivalently, $H_z$ is the smallest upper semicontinuous function on the space
+of primitive sets that is at least $f_z$ everywhere.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Fix a finite $B\subseteq A$, a compact interval $J\subset(0,2)$ containing
+all large $z_j$, and $x>\max B$ (any $x\ge2$ if $B=\emptyset$). For large $j$,
+$B\subseteq A_j$ and $S_j=A_j\cap(x,\infty)\subseteq\D_B$. By
+\cref{lem:budget-kappa} and monotonicity of $\kappa$,
+\[
+  \sum_{a\in S_j}W_{z_j,B}(a)+\kappa_{z_j}(A_j)\le\kappa_{z_j}(B),
+\]
+since $B\cup S_j\subseteq A_j$. Multiply by $G(z_j)$ and use
+\eqref{eq:W-compare}; as the masses involved are at most $1$,
+\[
+  H_{z_j}(A_j)\le f_{z_j}(A_j\cap[2,x])+G(z_j)\kappa_{z_j}(B)+O_{B,J}(1/\log x).
+\]
+Let $j\to\infty$, then $x\to\infty$ with $B$ fixed, and finally let $B$
+increase to $A$.
+
+(ii) Put $B_N=A\cap[2,N]$ and, as in \cref{prop:core},
+$C_{N,k}=B_N\cup\{n\in\Nk_k:b\nmid n\text{ for all }b\in B_N\}$. For large $k$
+(it suffices that $2^k>N$ and $k>\max\Omega(b)$) this set is primitive and
+meets $[2,N]$ exactly in $B_N$, and $f_z(C_{N,k})\to H_z(B_N)$ as
+$k\to\infty$. Choose $k_N$ with $|f_z(C_{N,k_N})-H_z(B_N)|<1/N$ and put
+$C_N=C_{N,k_N}$. Since $H_z(B_N)\to H_z(A)$, (ii) follows.
+
+(iii) The suprema decrease in $N$ and are finite. For $N\le N'$ the set
+$C_{N'}$ from (ii) is admissible at level $N$, so each supremum is at least
+$H_z(A)$. Conversely, choose admissible sets within $1/N$ of the supremum;
+they converge locally to $A$, and \eqref{eq:compactness} bounds the limit by
+$H_z(A)$. Finally, $H_z$ is upper semicontinuous by (i) and $H_z\ge f_z$. If
+$\Psi$ is any upper semicontinuous function with $\Psi\ge f_z$, the recovery
+sets give $\Psi(A)\ge\limsup_N\Psi(C_N)\ge\lim_Nf_z(C_N)=H_z(A)$.
+\end{proof}
+
+\begin{corollary}\label{cor:limits-general}
+Fix $z\in(0,2)$. A primitive set $A$ is the local limit of some sequence of
+primitive sets $A_j$ with $f_z(A_j)\to U(z)$ if and only if $H_z(A)=U(z)$. The
+family of such $A$ is nonempty and compact for local convergence. More
+generally, if $z_j\to z$, $A_j\to A$ locally, and $H_{z_j}(A_j)-U(z_j)\to0$
+(or $f_{z_j}(A_j)-U(z_j)\to0$), then $H_z(A)=U(z)$.
+\end{corollary}
+
+\begin{proof}
+If $A_j\to A$ and $f_z(A_j)\to U(z)$, then \eqref{eq:compactness} and
+\eqref{eq:H-le-U} give $H_z(A)=U(z)$; conversely a recovery sequence realizes
+any $A$ with $H_z(A)=U(z)$. Nonemptiness is \cref{thm:variational}. The space
+of primitive sets is compact for local convergence, and by upper
+semicontinuity the maximizers form a closed subset. The statement with varying
+$z_j$ follows from continuity of $U$, \cref{thm:usc}(i), and $f\le H\le U$.
+\end{proof}
+
+\begin{corollary}\label{cor:H-small-z}
+For $0<z\le6/5$ put $\delta_z(p)=d_z(p)$ if $z\le1$ and $\delta_z(p)=z/(25p)$
+if $1<z\le6/5$. Every primitive set $A$ satisfies
+\begin{equation}\label{eq:H-small-z}
+  H_z(A)+\sum_{p\notin A}\delta_z(p)\,w_z(p)\le P(z).
+\end{equation}
+In particular the primes are the unique maximizer of $H_z$ for $0<z\le6/5$.
+\end{corollary}
+
+\begin{proof}
+For finite primitive $B$, apply \cref{thm:small-z} or
+\cref{thm:up-to-six-fifths} (with $\Q=\Pset$) to the sets $A_k$ of
+\cref{prop:core} with $k\ge2$; their primes are exactly the primes of $B$.
+Let $k\to\infty$, then let $B=A\cap[2,N]$ with $N\to\infty$; the sum over
+missing primes converges by dominated convergence. A primitive set other than
+$\Pset$ omits a prime, which gives a positive deficit. For $A=\Pset$ we have
+$f_z\le H_z\le U=P$, so equality holds.
+\end{proof}
+
+A primitive set attains the original supremum exactly when it maximizes $H_z$
+and has $\kappa_z(A)=0$: if $f_z(A)=U(z)$ then $G(z)\kappa_z(A)\le0$ by
+\eqref{eq:H-le-U}, and the converse is immediate from the definition of $H_z$.
+
+\subsection{Prescribing finitely many memberships}
+
+The same arguments work when the membership of finitely many integers is
+fixed in advance. Let $N\ge2$ and let $B$ be a primitive subset of
+$\{2,\dots,N\}$. Put
+\[
+  \mathcal C_{N,B}=\{A\text{ primitive}:A\cap[2,N]=B\},\qquad
+  U_{N,B}(z)=\sup_{A\in\mathcal C_{N,B}}f_z(A).
+\]
+
+\begin{proposition}\label{prop:constrained}
+The function $U_{N,B}$ is continuous on $(0,2)$, and
+$U_{N,B}(z)=\max_{A\in\mathcal C_{N,B}}H_z(A)$.
+\end{proposition}
+
+\begin{proof}
+$\mathcal C_{N,B}$ is nonempty (it contains $B$) and closed under local limits,
+hence compact, so the upper semicontinuous $H_z$ attains a maximum on it. For
+$A\in\mathcal C_{N,B}$ the recovery sets of \cref{thm:usc}(ii) with index at
+least $N$ lie in $\mathcal C_{N,B}$, so $H_z(A)\le U_{N,B}(z)$; the reverse
+inequality follows from $f_z\le H_z$.
+
+Cutting off a set above $M\ge N$ does not change its membership pattern on
+$[2,N]$, so $U_{N,B}$ is the supremum of the continuous functions $f_z(F)$
+over finite $F\in\mathcal C_{N,B}$ and is lower semicontinuous. Given
+$z_j\to z$, pass to a subsequence realizing $\limsup U_{N,B}(z_j)$, take a
+maximizer of $H_{z_j}$ in $\mathcal C_{N,B}$ for each $j$, and extract a
+locally convergent subsequence; its limit lies in $\mathcal C_{N,B}$, and
+\cref{thm:usc}(i) gives upper semicontinuity.
+\end{proof}
+
+We use two instances, for sets that omit or contain the prime $2$:
+\[
+  U_-(z)=\sup_{\substack{A\text{ primitive}\\2\notin A}}f_z(A),\qquad
+  U_+(z)=\sup_{\substack{A\text{ primitive}\\2\in A}}f_z(A).
+\]
+Both are continuous by \cref{prop:constrained} (with $N=2$).
+
+For a prime $q$ let $\mathcal S_q$ be the set of integers whose smallest prime
+factor is $q$. We use Kucheriaviy's estimate for odd primes
+\cite[Theorem~4A]{Kucheriaviy}: if $q$ is an odd prime and $1\le z<2$, then
+$f_z(C)\le w_z(q)$ for every primitive $C\subseteq\mathcal S_q$.
+
+\begin{lemma}\label{lem:contains-two}
+For $1\le z<2$ the primes are the unique maximizer of $H_z$ among primitive
+sets containing $2$, and
+\begin{equation}\label{eq:U-split}
+  U_+(z)=P(z),\qquad U(z)=\max\{P(z),U_-(z)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $2\in A$, every other member of $A$ is odd. Grouping them by their smallest
+prime factor and applying Kucheriaviy's estimate to each group gives
+$f_z(A)\le w_z(2)+\sum_{q>2}w_z(q)=P(z)$, with equality for $A=\Pset$. This
+proves \eqref{eq:U-split}.
+
+For uniqueness we need a strict version. The constants in
+\cite[Proposition~5 and the proof of Theorem~4A]{Kucheriaviy} are strictly
+less than $1$; consequently, for each odd prime $q$ there is $\eta_z(q)>0$
+with
+\[
+  f_z(C\cap\mathcal S_q)\le\bigl(1-\eta_z(q)\bigr)w_z(q)\qquad
+  \text{whenever $C$ is primitive and }q\notin C.
+\]
+Hence $f_z(C)\le P(z)-\eta_z(q)w_z(q)$ whenever $2\in C$ and $q\notin C$. For
+large indices the recovery sequence of \cref{thm:usc}(ii) keeps $2$ in and
+$q$ out, so the same deficit holds for $H_z$. A primitive set containing $2$
+and different from $\Pset$ omits an odd prime.
+\end{proof}

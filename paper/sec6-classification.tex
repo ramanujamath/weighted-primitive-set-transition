@@ -1,0 +1,294 @@
+\section{The maximizers and the transition}\label{sec:classification}
+
+\Cref{lem:contains-two} settles sets containing $2$ for $z\ge1$, and
+\cref{cor:H-small-z} settles everything for $z\le6/5$. It remains to bound
+$H_z(A)$ for primitive sets $A$ with $2\notin A$ when $6/5\le z<2$. We do this
+on three ranges. On $[6/5,7/4]$ a bound for the even members of $A$ shows that
+the primes win. On $[7/4,46/25]$ a finite list of comparisons, with a separate
+treatment of the case $3\in A$, gives the same conclusion. On $[46/25,2)$ the
+empty set is the best set omitting $2$, and comparing its value $G(z)$ with
+$P(z)$ produces the transition.
+
+The comparisons are inequalities between $w_z(n)$ and the invariant weights
+$V_z(n)$ of \eqref{eq:V} and $W_{z,\{3\}}(n)$ of \eqref{eq:W}. They are proved
+in the appendices.
+
+\subsection{The even members}
+
+\begin{lemma}\label{lem:even}
+For every $z\in[6/5,7/4]$ and every integer $m\ge2$,
+\begin{equation}\label{eq:even}
+  w_z(2)\,V_z(m)>\frac{1001}{1000}\,w_z(2m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+See \cref{app:even}.
+\end{proof}
+
+\begin{theorem}\label{thm:to-seven-fourths}
+Let $z\in[6/5,7/4]$. If $E$ is a primitive set of even integers greater than
+$2$, then
+\begin{equation}\label{eq:even-bound}
+  f_z(E)\le\frac{1000}{1001}\,w_z(2).
+\end{equation}
+Every primitive set $A$ with $2\notin A$ satisfies
+$H_z(A)\le P(z)-w_z(2)/1001$. The primes are the unique maximizer of both
+$f_z$ and $H_z$ for every $0<z\le7/4$.
+\end{theorem}
+
+\begin{proof}
+Write $E=2B$. Then $B\subseteq\{2,3,\dots\}$ is primitive, and by
+\cref{lem:even} and \eqref{eq:V-budget},
+\[
+  f_z(E)=\sum_{m\in B}w_z(2m)\le\frac{1000}{1001}w_z(2)\sum_{m\in B}V_z(m)\le\frac{1000}{1001}w_z(2).
+\]
+If $A$ is primitive and $2\notin A$, group its odd members by their smallest
+prime factor; Kucheriaviy's estimate gives
+$f_z(A\setminus2\N)\le\sum_{p>2}w_z(p)=P(z)-w_z(2)$. Adding
+\eqref{eq:even-bound} for $E=A\cap2\N$ gives $f_z(A)\le P(z)-w_z(2)/1001$. A
+recovery sequence for $A$ (\cref{thm:usc}(ii)) eventually omits $2$, so the
+same bound holds for $H_z(A)$. For sets containing $2$ use
+\cref{lem:contains-two}; for $z\le6/5$ use \cref{cor:H-small-z}.
+\end{proof}
+
+\subsection{A finite error sum}
+
+\begin{lemma}\label{lem:finite-error}
+Let $0<z<2$ and $N\ge3$, and suppose $G(z)V_z(n)\ge w_z(n)$ for every $n\ge N$.
+Then every primitive set $A$ with $2\notin A$ satisfies
+\begin{equation}\label{eq:finite-error}
+  H_z(A)\le G(z)+\sum_{n=3}^{N-1}\bigl(w_z(n)-G(z)V_z(n)\bigr)_+.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying \eqref{eq:budget-V} by $G(z)$ gives
+$H_z(A)\le G(z)+\sum_{n\in A}\bigl(w_z(n)-G(z)V_z(n)\bigr)$; the series converges
+absolutely because $f_z(A)<\infty$ and $\sum_{n\in A}V_z(n)\le1$. Drop the
+terms with $n\ge N$, which are not positive, and bound the others by their
+positive parts. Since $2\notin A$, only $3\le n\le N-1$ remain.
+\end{proof}
+
+\begin{lemma}\label{lem:comparisons}
+The following comparisons hold.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For $7/4\le z\le46/25$ and every integer $n\ge32$, $G(z)V_z(n)>w_z(n)$.
+\item For $7/4\le z\le183/100$,
+\[
+  G(z)+\sum_{n=3}^{31}\bigl(w_z(n)-G(z)V_z(n)\bigr)_+<P(z)-\frac1{100}.
+\]
+\item Let $(a,b,\tau)$ be one of the two rows of \cref{tab:conditional}. For
+$a\le z\le b$,
+\begin{align}
+  G(z)V_z(n)&>w_z(n)&&(n\ge4),\label{eq:cmp-V}\\
+  G(z)W_{z,\{3\}}(n)&>\tau\,w_z(n)&&(n\ge4,\ 3\nmid n),\label{eq:cmp-W}\\
+  P(z)-G(z)&>\tfrac1{200},\label{eq:cmp-PG}\\
+  P(z)-w_z(3)-\frac{G(z)(1-z/3)}{\tau}&>\tfrac1{50}.\label{eq:cmp-three}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Parameters for the case $3\in A$.}\label{tab:conditional}
+\begin{tabular}{ccc}
+\toprule
+$a$ & $b$ & $\tau$\\
+\midrule
+$183/100$ & $367/200$ & $19/40$\\
+$367/200$ & $46/25$ & $97/200$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+See \cref{app:finite}.
+\end{proof}
+
+\begin{proposition}\label{prop:to-46-25}
+For every $z\in[7/4,46/25]$ and every primitive $A$ with $2\notin A$,
+$H_z(A)\le P(z)-1/200$. Consequently the primes are the unique maximizer of
+both $f_z$ and $H_z$ on this interval.
+\end{proposition}
+
+\begin{proof}
+For $7/4\le z\le183/100$, \cref{lem:finite-error} with $N=32$ and parts (1)
+and (2) of \cref{lem:comparisons} give the stronger deficit $1/100$.
+
+For $183/100\le z\le46/25$, pick a row of \cref{tab:conditional} whose
+interval contains $z$. If $3\notin A$, every member of $A$ is at least $4$, so
+\cref{lem:finite-error} with $N=4$ and \eqref{eq:cmp-V} give $H_z(A)\le G(z)$,
+and \eqref{eq:cmp-PG} applies. If $3\in A$, put $B=A\setminus\{3\}$: its
+members are at least $4$ and are not divisible by $3$, so $B\subseteq\D_{\{3\}}$.
+By \cref{lem:budget-kappa} with the set $\{3\}$, and $\kappa_z(\{3\})=1-z/3$,
+\[
+  \sum_{n\in B}W_{z,\{3\}}(n)+\kappa_z(A)\le1-\frac z3.
+\]
+Using \eqref{eq:cmp-W} and $\tau<1$,
+\begin{align*}
+  H_z(A)&\le w_z(3)+\frac{G(z)}{\tau}\sum_{n\in B}W_{z,\{3\}}(n)+G(z)\kappa_z(A)\\
+  &\le w_z(3)+\frac{G(z)}{\tau}\Bigl(\sum_{n\in B}W_{z,\{3\}}(n)+\kappa_z(A)\Bigr)
+  \le w_z(3)+\frac{G(z)(1-z/3)}{\tau},
+\end{align*}
+and \eqref{eq:cmp-three} gives the deficit. Sets containing $2$ are handled by
+\cref{lem:contains-two}.
+\end{proof}
+
+\subsection{The transition window}
+
+\begin{lemma}\label{lem:window-cmp}
+For $46/25\le z<2$,
+\[
+  G(z)V_z(n)>w_z(n)\quad(n\ge4),\qquad
+  G(z)W_{z,\{3\}}(n)>\tfrac12w_z(n)\quad(n\ge4,\ 3\nmid n).
+\]
+\end{lemma}
+
+\begin{proof}
+See \cref{app:method}.
+\end{proof}
+
+\begin{lemma}\label{lem:window-values}
+For $46/25\le z<2$ we have $G(z)>5/2$ and $(\log3)^z>7/6$. At the ends of the
+interval $(46/25,37/20)$,
+\[
+  G(46/25)<\frac{1369}{500}<P(46/25),\qquad P(37/20)<\frac{139}{50}<G(37/20).
+\]
+Moreover $G/P$ is strictly increasing on $[46/25,2)$, with
+$(\log(G/P))'>3$ there.
+\end{lemma}
+
+\begin{proof}
+See \cref{app:euler}.
+\end{proof}
+
+\begin{theorem}\label{thm:window}
+For $46/25\le z<2$,
+\[
+  U_-(z)=G(z),\qquad U(z)=\max\{P(z),G(z)\},
+\]
+and the empty set is the unique maximizer of $H_z$ among primitive sets
+omitting $2$. There is a unique $\beta\in(46/25,37/20)$ with $P(\beta)=G(\beta)$.
+In this range the maximizers of $H_z$ are $\Pset$ for $z<\beta$, both $\Pset$
+and $\emptyset$ for $z=\beta$, and $\emptyset$ for $z>\beta$. The supremum
+$U(z)$ is attained only by $\Pset$ for $z\le\beta$ and is not attained for
+$z>\beta$. Finally
+\[
+  D^-U(\beta)=P'(\beta),\qquad D^+U(\beta)=G'(\beta),\qquad G'(\beta)-P'(\beta)>3P(\beta)>0.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $z\in[46/25,2)$ and let $A$ be primitive with $2\notin A$.
+
+If $3\notin A$, then \cref{lem:window-cmp} and \eqref{eq:budget-V} give
+\[
+  H_z(A)+\sum_{a\in A}\bigl(G(z)V_z(a)-w_z(a)\bigr)\le G(z),
+\]
+and every term of the sum is positive. So $H_z(A)<G(z)$ unless $A=\emptyset$.
+
+If $3\in A$, the argument of \cref{prop:to-46-25} with $\tau=1/2$ gives
+$H_z(A)\le w_z(3)+2G(z)(1-z/3)$. By \cref{lem:window-values},
+$w_z(3)=z/(3(\log3)^z)<2z/7$ and $G(z)>5/2$, so $w_z(3)/G(z)<4z/35$ and
+\[
+  \frac{H_z(A)}{G(z)}<\frac{4z}{35}+2-\frac{2z}3=2-\frac{58z}{105}\le1-\frac{43}{2625}<1.
+\]
+
+So $\emptyset$ is the unique maximizer of $H_z$ among sets omitting $2$, with
+value $G(z)$; \cref{prop:constrained} gives $U_-(z)=G(z)$, and
+\eqref{eq:U-split} gives $U=\max\{P,G\}$. By \cref{lem:contains-two}, $\Pset$
+is the unique maximizer among sets containing $2$. By
+\cref{lem:window-values}, $P-G$ changes sign exactly once on $[46/25,2)$, at
+some $\beta\in(46/25,37/20)$; this gives the three families of maximizers.
+
+If $z\le\beta$ and $f_z(A)=U(z)$, then $H_z(A)=U(z)$ and $\kappa_z(A)=0$; the
+empty set has $\kappa_z=1$, so $A=\Pset$. If $z>\beta$, the only maximizer of
+$H_z$ is $\emptyset$, which has $f_z(\emptyset)=0<U(z)$, so $U(z)$ is not
+attained. The one-sided derivatives come from the two smooth branches, and
+$G'(\beta)-P'(\beta)=P(\beta)\bigl((\log G)'-(\log P)'\bigr)(\beta)>3P(\beta)$ by
+\cref{lem:window-values}.
+\end{proof}
+
+\subsection{Proof of the main results}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\Cref{thm:to-seven-fourths} gives unique prime maximality for $f_z$ and $H_z$
+on $(0,7/4]$, \cref{prop:to-46-25} extends it to $46/25$, and
+\cref{thm:window} classifies the maximizers on $[46/25,2)$. Together these
+cover $(0,2)$.
+
+For $0<z<\beta$ the unique maximizer of $H_z$ is $\Pset$, and
+$H_z(\emptyset)=G(z)$, so $G(z)<P(z)$. For $z\ge46/25$ the comparison of $P$
+and $G$ is given by \cref{thm:window}. Hence $\beta$ is the only crossing in
+$(0,2)$, and $U=\max\{P,G\}$ throughout.
+
+Both $P$ and $G$ are real analytic on $(0,2)$: the prime series and the Euler
+product converge uniformly on a complex neighbourhood of each point of the
+interval. Their maximum is locally Lipschitz and is real analytic away from
+$\beta$. The statements at $\beta$ are in \cref{thm:window}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:limits}]
+Combine \cref{cor:limits-general} with \cref{tab:maximizers}. Since the space
+of primitive sets is compact, a sequence all of whose convergent subsequences
+have the same limit converges to it. At $z=\beta$, the constant sequence
+$\Pset$ and the layers $\Nk_j$ (which converge locally to $\emptyset$ and
+satisfy $f_\beta(\Nk_j)\to G(\beta)=U(\beta)$) show that both limits occur.
+\end{proof}
+
+\begin{corollary}\label{cor:near-two}
+As $z\to2^-$,
+\begin{equation}\label{eq:near-two}
+  U(z)\sim\frac{C^*}{2-z},\qquad C^*=\frac14\prod_{p>2}\frac{(p-1)^2}{p(p-2)}\approx0.3787.
+\end{equation}
+Moreover $U_-(z)<P(z)$ for $0<z<\beta$, $U_-(\beta)=P(\beta)$, and
+$U_-(z)>P(z)$ for $\beta<z<2$.
+\end{corollary}
+
+\begin{proof}
+Near $2$ we have $U=G$. In \eqref{eq:G} the factor at $p=2$ equals
+$2^{1-z}/(2-z)$ and $\Gamma(3)=2$; the remaining product converges uniformly
+near $z=2$, where its factors are $1+1/(p(p-2))$. This gives
+\eqref{eq:near-two}.
+
+For $z<\beta$, \cref{prop:constrained} gives a maximizer of $H_z$ among sets
+omitting $2$; it is not $\Pset$, which is the unique global maximizer, so
+$U_-(z)<P(z)$. For $z\ge\beta$, \cref{thm:window} gives $U_-(z)=G(z)$ and the
+stated comparisons.
+\end{proof}
+
+\subsection{A limitation of separate bounds for the even part}
+
+Following \cite{Kucheriaviy}, call the prime $2$ \emph{Erd\H{o}s $z$-strong} if
+$f_z(E)\le w_z(2)$ for every primitive set $E$ of even integers. By
+\cref{thm:to-seven-fourths} this holds on $[6/5,7/4]$. The next result shows
+that global prime maximality persists beyond the range where this separate
+bound can hold.
+
+\begin{proposition}\label{prop:sigma}
+There is a unique $\sigma\in(7/4,44/25)$ with $G(\sigma)(\log2)^\sigma=1$
+(numerically $\sigma\approx1.7513$). The prime $2$ is not Erd\H{o}s
+$z$-strong for $\sigma<z<2$, while the primes are the unique maximizer of
+$f_z$ for $\sigma<z\le\beta$.
+\end{proposition}
+
+\begin{proof}
+Put $C(z)=G(z)(\log2)^z$. By the derivative estimate in \cref{app:euler} and
+$\log\log2>-1/2$,
+\[
+  (\log C)'(z)>\frac1{2-z}-\frac52>0\qquad(7/4\le z<2).
+\]
+\Cref{lem:C-table} gives $C(7/4)<1$ and \cref{lem:C-44} gives $C(44/25)>1$,
+which yields the unique $\sigma$.
+
+For $k\ge1$ the set $E_k=\{2n:n\in\Nk_k\}$ is primitive and consists of even
+integers, and
+\[
+  f_z(E_k)=\frac z2\sum_{n\in\Nk_k}w_z(n)\Bigl(\frac{\log n}{\log2n}\Bigr)^z\longrightarrow\frac z2G(z),
+\]
+because $n\ge2^k$ puts the last factor between $(k/(k+1))^z$ and $1$. For
+$z>\sigma$ the limit $\tfrac z2G(z)$ exceeds $w_z(2)=z/(2(\log2)^z)$, so $2$
+is not $z$-strong. The last assertion is part of \cref{thm:main}, since
+$44/25<46/25<\beta$.
+\end{proof}

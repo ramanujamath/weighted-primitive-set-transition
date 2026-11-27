@@ -1,0 +1,47 @@
+# Appendix C: even-part comparison (Lemma 6.1)
+[PASS] intervals cover [6/5, 7/4]
+[PASS] [6/5,5/4]: k = 337/500 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [6/5,5/4] (C.3): integral > 1/1000  (lower bound 0.001480; sign change at 1305/2048)
+[PASS] [6/5,5/4]: k_ab = 337/500 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [5/4,13/10]: k = 669/1000 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [5/4,13/10] (C.3): integral > 1/1000  (lower bound 0.002014; sign change at 173/256)
+[PASS] [5/4,13/10]: k_ab = 669/1000 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [13/10,27/20]: k = 669/1000 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [13/10,27/20] (C.3): integral > 1/1000  (lower bound 0.002385; sign change at 727/1024)
+[PASS] [13/10,27/20]: k_ab = 669/1000 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [27/20,7/5]: k = 27/40 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [27/20,7/5] (C.3): integral > 1/1000  (lower bound 0.002580; sign change at 1511/2048)
+[PASS] [27/20,7/5]: k_ab = 27/40 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [7/5,29/20]: k = 343/500 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [7/5,29/20] (C.3): integral > 1/1000  (lower bound 0.002725; sign change at 1565/2048)
+[PASS] [7/5,29/20]: k_ab = 343/500 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [29/20,3/2]: k = 703/1000 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [29/20,3/2] (C.3): integral > 1/1000  (lower bound 0.002829; sign change at 1615/2048)
+[PASS] [29/20,3/2]: k_ab = 703/1000 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [3/2,31/20]: k = 729/1000 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [3/2,31/20] (C.3): integral > 1/1000  (lower bound 0.002808; sign change at 207/256)
+[PASS] [3/2,31/20]: k_ab = 729/1000 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [31/20,8/5]: k = 153/200 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [31/20,8/5] (C.3): integral > 1/1000  (lower bound 0.002738; sign change at 423/512)
+[PASS] [31/20,8/5]: k_ab = 153/200 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [8/5,33/20]: k = 102/125 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [8/5,33/20] (C.3): integral > 1/1000  (lower bound 0.002528; sign change at 859/1024)
+[PASS] [8/5,33/20]: k_ab = 102/125 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [33/20,17/10]: k = 89/100 < 9/10 (so phi = 0 is valid on [0,1/256])
+[PASS] [33/20,17/10] (C.3): integral > 1/1000  (lower bound 0.002031; sign change at 863/1024)
+[PASS] [33/20,17/10]: k_ab = 89/100 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [17/10,7/4] (C.3): integral > 1/1000  (lower bound 0.001072; sign change at 1709/2048)
+[PASS] [17/10,7/4]: k_ab = 999/1000 < 1 and 1 + 1/(1000 c_ab) > 1001/1000
+[PASS] [6/5,5/4]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.14658)
+[PASS] [5/4,13/10]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.15991)
+[PASS] [13/10,27/20]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.17359)
+[PASS] [27/20,7/5]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.18762)
+[PASS] [7/5,29/20]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.20200)
+[PASS] [29/20,3/2]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.21673)
+[PASS] [3/2,31/20]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.23180)
+[PASS] [31/20,8/5]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.24720)
+[PASS] [8/5,33/20]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.26294)
+[PASS] [33/20,17/10]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.27901)
+[PASS] [17/10,7/4]: (C.4) > 11/10 for all 2 <= m <= 31  (smallest lower bound 1.29541)
+
+failures: 0

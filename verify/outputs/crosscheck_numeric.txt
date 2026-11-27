@@ -1,0 +1,24 @@
+== von Mangoldt bound  -zeta'/zeta(1+t) <= log2/(2^t-1) ==
+   min over grid of (RHS - LHS) = 8.5868e-07  -> ok
+== crossing point and sigma (float) ==
+   beta  ~ 1.842848   (P(beta) ~ 2.76085)
+   sigma ~ 1.751281
+== Lemma 6.6 (z >= 46/25): G V/w > 1 (n>=4), G W3/w > 1/2 (n>=4, 3 not | n) ==
+   z=1.84: min GV/w = 1.1012, min GW3/w = 0.5239 ok
+   z=1.86: min GV/w = 1.2272, min GW3/w = 0.5742 ok
+   z=1.9: min GV/w = 1.6348, min GW3/w = 0.7389 ok
+   z=1.95: min GV/w = 3.0774, min GW3/w = 1.3293 ok
+   z=1.99: min GV/w = 14.6786, min GW3/w = 6.1033 ok
+== Lemma 6.4 (7/4 <= z <= 46/25) ==
+   z=1.75: min_(n>=32) GV/w = 1.2778, G + err = 2.1820 vs P - 1/100 = 2.5964
+   z=1.78: min_(n>=32) GV/w = 1.4030, G + err = 2.2989 vs P - 1/100 = 2.6454
+   z=1.81: min_(n>=32) GV/w = 1.5699, G + err = 2.4751 vs P - 1/100 = 2.6953
+   z=1.83: min_(n>=32) GV/w = 1.7153, min_(n>=4) GV/w = 1.0497, min GW3/w = 0.5035 (k = 0.475), G + err = 2.6528 vs P - 1/100 = 2.7290
+   z=1.835: min_(n>=32) GV/w = 1.7573, min_(n>=4) GV/w = 1.0746, min GW3/w = 0.5134 (k = 0.475)
+   z=1.84: min_(n>=32) GV/w = 1.8020, min_(n>=4) GV/w = 1.1012, min GW3/w = 0.5239 (k = 0.485)
+== Lemma 6.1 (6/5 <= z <= 7/4): w(2)V(m)/w(2m) > 1.001 ==
+   z=1.2: min ratio over sampled m and the limit m->oo = 1.2052 ok
+   z=1.4: min ratio over sampled m and the limit m->oo = 1.2743 ok
+   z=1.6: min ratio over sampled m and the limit m->oo = 1.3127 ok
+   z=1.7: min ratio over sampled m and the limit m->oo = 1.1268 ok
+   z=1.75: min ratio over sampled m and the limit m->oo = 1.0035 ok

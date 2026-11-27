@@ -1,0 +1,125 @@
+\section{The even-part comparison}\label{app:even}
+
+Write $\lambda=\log2$ and
+\[
+  C(z)=G(z)\lambda^z,\qquad
+  \cK_z(L)=G(z)L^{z+1}\int_0^\infty\frac{e^{-Lt}}{Z_z(1+t)}\,dt\qquad(L>0).
+\]
+By \eqref{eq:V-ratio}, $\cK_z(\log m)=G(z)V_z(m)/w_z(m)$. Since
+\[
+  w_z(2)=\frac{z}{2\lambda^z},\qquad w_z(2m)=\frac z2\,w_z(m)\Bigl(\frac{\log m}{\log2m}\Bigr)^z,
+\]
+we get, with $L=\log m$,
+\begin{equation}\label{eq:even-ratio}
+  \frac{w_z(2)V_z(m)}{w_z(2m)}=\frac{\cK_z(L)}{C(z)}\Bigl(\frac{L+\lambda}{L}\Bigr)^z
+  =L\Bigl(\frac{L+\lambda}{\lambda}\Bigr)^z\int_0^\infty\frac{e^{-Lt}}{Z_z(1+t)}\,dt.
+\end{equation}
+
+\begin{lemma}\label{lem:C-table}
+$\log C$ is strictly convex on $[1,2)$. For each interval $[a,b]$ in
+\cref{tab:C}, $C(z)<c_{a,b}$ for all $z\in[a,b]$.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds $c_{a,b}$ for $C(z)=G(z)(\log2)^z$ on $[a,b]$.}\label{tab:C}
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+$a$ & $b$ & $1000c_{a,b}$ & $a$ & $b$ & $1000c_{a,b}$\\
+\midrule
+$6/5$ & $5/4$ & 673 & $5/4$ & $13/10$ & 668\\
+$13/10$ & $27/20$ & 668 & $27/20$ & $7/5$ & 674\\
+$7/5$ & $29/20$ & 685 & $29/20$ & $3/2$ & 702\\
+$3/2$ & $31/20$ & 728 & $31/20$ & $8/5$ & 764\\
+$8/5$ & $33/20$ & 815 & $33/20$ & $17/10$ & 889\\
+$17/10$ & $7/4$ & 998 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Differentiating twice,
+$(\log C)''(z)=-\psi'(1+z)+\sum_p(p-z)^{-2}>0$, because
+$\psi'(1+z)\le\psi'(2)=\sum_{n\ge2}n^{-2}<1$ while the term at $p=2$ is at
+least $1$. So on each interval $C$ is largest at an endpoint, and it suffices
+to bound $C(i/20)$ for $24\le i\le35$. By \eqref{eq:EN} with $N=10^4$ and
+\eqref{eq:lg-lower},
+\begin{equation}\label{eq:C-upper}
+  C(z)\le\frac{\lambda^zE_N(z)}{2(1-\delta_N(z))}\exp\Bigl(\frac{923}{1000}v-\frac{39}{200}v^2\Bigr),\qquad v=2-z,
+\end{equation}
+and the programs verify that the right side is below each applicable
+$c_{a,b}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:even}]
+\emph{Large $m$.} Let $m\ge32$ and let $[a,b]$ be one of the intervals of
+\cref{tab:C}; the derivation of \eqref{eq:retained} only uses $1\le a\le z\le
+b<2$. Put $\tau_{a,b}=c_{a,b}+1/1000<1$. We show $\cK_z(L)>\tau_{a,b}$ for
+$L\ge\log32$ by applying \cref{cor:certificate} with $n_0=32$.
+
+Near the origin: for $0\le t\le1/256$ and $p\le31$ we have $x_p(t)\ge1-t\log p>63/64$
+and $R(t)\le129/128$, so, since the second product in $F_{a,b}$ is at least $1$
+and $b\le7/4$,
+\[
+  F_{a,b}(t)\ge\Phi(t)^{7/4}\ge\Bigl(\frac{128}{129}\prod_{3\le p\le31}\frac{p-1}{p-63/64}\Bigr)^{7/4}>\frac9{10}.
+\]
+This exceeds $\tau_{a,b}$ for every interval except $[17/10,7/4]$. For that
+interval \cref{lem:origin} gives
+\[
+  (\log F_{17/10,7/4})'>\frac{(17/20)(2/3)(19/20)}{1-(17/20)(19/20)}-\frac74\cdot\frac{41}{30}-\frac1{20}\cdot6=\frac{323}{3080}>0
+\]
+on $[0,1/16]$, so $F_{17/10,7/4}\ge1$ there.
+
+So take $t_0=1/256$ for the first ten intervals and $t_0=1/16$ for the last,
+and build $\phi$ as in \cref{sec:grid} with $\tau=\tau_{a,b}$ and $n_0=32$.
+For each of the eleven intervals the programs certify
+\begin{equation}\label{eq:even-cert}
+  \int_0^\infty32^{-t}t^b\phi(t)\,dt>\frac1{1000}.
+\end{equation}
+By \cref{cor:certificate}, $\cK_z(L)>\tau_{a,b}$, and since $C(z)<c_{a,b}<1$,
+\[
+  \frac{\cK_z(L)}{C(z)}>\frac{\tau_{a,b}}{c_{a,b}}=1+\frac1{1000c_{a,b}}>\frac{1001}{1000}.
+\]
+As $(L+\lambda)/L>1$, \eqref{eq:even-ratio} gives \eqref{eq:even} for $m\ge32$.
+
+\emph{Small $m$.} For $2\le m\le31$ we use the second form of
+\eqref{eq:even-ratio}. If $a\le z\le b$ then $Z_z(s)\le Z_b(s)$ and
+$((L+\lambda)/\lambda)^z\ge((L+\lambda)/\lambda)^a$, so
+\begin{equation}\label{eq:even-small}
+  \frac{w_z(2)V_z(m)}{w_z(2m)}\ge L\Bigl(\frac{L+\lambda}{\lambda}\Bigr)^a\int_0^\infty\frac{m^{-t}}{Z_b(1+t)}\,dt.
+\end{equation}
+To bound the integral from below, put
+\[
+  B(t)=\sum_{n=1}^{32}n^{-1-t}+\frac{32^{-t}}t,\qquad\delta'_b=\frac{b^2}{2(31-b)}.
+\]
+For $t>0$ the integral test gives $\zeta(1+t)\le B(t)$. Writing
+$Z_b=\zeta^bE_b$, the Euler factors of $1/E_b(1+t)$ at primes $p>31$ have
+logarithms adding up to at least $-\delta'_b$ (as in \eqref{eq:EN}).
+Therefore, using $e^{-\delta'_b}\ge1-\delta'_b$,
+\begin{equation}\label{eq:invZ}
+  \frac1{Z_b(1+t)}\ge(1-\delta'_b)\,B(t)^{-b}\prod_{p\le31}\frac{1-b\,p^{-1-t}}{(1-p^{-1-t})^b}.
+\end{equation}
+Let $r_j$ be a certified lower bound for the right side at $t_j=j/512$. Since
+$1/Z_b(1+t)$ increases with $t$,
+\[
+  \int_0^\infty\frac{m^{-t}}{Z_b(1+t)}\,dt\ge\frac1{512}\sum_{j=1}^{6143}m^{-t_{j+1}}r_j,
+\]
+where the omitted pieces near $0$ and beyond $t=12$ are positive and have
+been dropped. For every interval of \cref{tab:C} and every $2\le m\le31$, the
+resulting lower bound in \eqref{eq:even-small} exceeds $11/10$, which is more
+than \eqref{eq:even} requires.
+\end{proof}
+
+\begin{lemma}\label{lem:C-44}
+$C(44/25)>101/100$.
+\end{lemma}
+
+\begin{proof}
+Let $z=44/25$ and $v=2-z$. Using \eqref{eq:lg-upper}, keeping the Euler
+factors for $p\le31$, and keeping the first $21$ terms of the exponential
+series (all terms are positive),
+\[
+  C(44/25)\ge\frac{\lambda^z}2\prod_{p\le31}\frac{(1-1/p)^z}{1-z/p}\sum_{j=0}^{20}
+  \frac{\bigl(\tfrac{922}{1000}v-\tfrac14v^2\bigr)^j}{j!}>\frac{101}{100}.\qedhere
+\]
+\end{proof}

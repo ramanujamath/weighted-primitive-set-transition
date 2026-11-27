@@ -1,0 +1,262 @@
+\section{Prime maximality for small parameters}\label{sec:primes}
+
+We show that a primitive set which omits some primes loses a definite amount
+of weight relative to the primes. The proof compares, at every integer, the
+mass received from multiples in the prime-absorbing flow with the integer's
+own weight. It works first for $z\le1$; a separate estimate for higher prime
+powers then extends it to $z\le6/5$.
+
+For a prime $p$ put
+\[
+  \ell_p=\frac{\log p}{\log2},\qquad
+  d_z(p)=z\Bigl(\frac{1}{2\ell_p+1}-\frac1{2p}\Bigr).
+\]
+Since $\ell_p\le p-1$, we have $2\ell_p+1<2p$, so $0<d_z(p)<1$ for $0<z\le1$.
+
+\begin{theorem}\label{thm:small-z}
+Let $0<z\le1$, let $\Q$ be a set of primes, and let $A$ be a primitive set all
+of whose prime factors lie in $\Q$. Then
+\begin{equation}\label{eq:small-z}
+  f_z(A)+\sum_{p\in\Q\setminus A}d_z(p)\,\frac{z}{p(\log p)^z}
+  \le\sum_{p\in\Q}\frac{z}{p(\log p)^z}.
+\end{equation}
+In particular $f_z(A)\le P(z)$ for every primitive set $A$, with equality only
+for $A=\Pset$.
+\end{theorem}
+
+The next theorem allows a different weight at each prime. A function
+$g:\N\to[0,\infty)$ is \emph{completely multiplicative} if $g(1)=1$ and
+$g(mn)=g(m)g(n)$ for all $m,n$.
+
+\begin{theorem}\label{thm:general-weight}
+Let $\Q$ be a set of primes and let $0<\theta\le1$ and $\alpha\ge\theta$. Let $g$
+be completely multiplicative with $0\le g(p)\le\theta$ for every prime $p$, and
+put
+\[
+  W(n)=\frac{g(n)}{n(\log n)^\alpha}\quad(n\ge2),\qquad W(B)=\sum_{n\in B}W(n).
+\]
+If $A$ is primitive and all prime factors of members of $A$ lie in $\Q$, then
+\begin{equation}\label{eq:general-weight}
+  W(A)+\sum_{p\in\Q\setminus A}d_\theta(p)\,W(p)\le W(\Q).
+\end{equation}
+\end{theorem}
+
+The series $W(\Q)$ converges because $W(p)\le\theta/(p(\log p)^\alpha)$ and
+$\alpha>0$; this follows by partial summation from the elementary bound
+$\pi(t)\ll t/\log t$.
+
+\subsection{Incoming mass}
+
+\begin{lemma}\label{lem:incoming}
+Let $W$ be as in \cref{thm:general-weight}, and let $I_W$ be the incoming mass
+for the prime-absorbing flow \eqref{eq:T}. Then $I_W(m)\le W(m)$ for every
+$m\ge2$, and
+\[
+  I_W(p)\le\bigl(1-d_\theta(p)\bigr)W(p)\qquad\text{for every prime }p.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\alpha=\theta$ and $g(m)>0$, and put $a=\log m$. Apart
+from the extra transitions into primes in \eqref{eq:T}, a multiple $n=mq$ of
+$m$ (with $q$ a prime power) sends $m$ the mass $W(mq)\Lambda(q)/\log(mq)$.
+Dividing by $W(m)$, these contributions add up to
+\[
+  R(m)=(\log m)^\theta\sum_{q\ge2}\frac{g(q)\Lambda(q)}{q\,(\log mq)^{\theta+1}}.
+\]
+If $\Lambda(q)\ne0$ then $q=p^j$ and $g(q)=g(p)^j\le\theta^j\le\theta$. Insert
+\[
+  (\log mq)^{-\theta-1}=\frac1{\Gamma(\theta+1)}\int_0^\infty u^\theta e^{-(a+\log q)u}\,du,
+\]
+interchange sum and integral (all terms are nonnegative), and use
+\eqref{eq:vM2}:
+\[
+  R(m)\le\frac{\theta a^\theta}{\Gamma(\theta+1)}\int_0^\infty u^\theta e^{-au}\cL(u)\,du
+  \le\frac{\theta a^\theta}{\Gamma(\theta+1)}\int_0^\infty u^{\theta-1}e^{-(a+c_0)u}\,du
+  =\Bigl(\frac{a}{a+c_0}\Bigr)^{\theta}.
+\]
+This is at most $1$, which proves the claim when $m$ is composite.
+
+When $m=p$ is prime, the rule \eqref{eq:T} sends an extra $1/k$ of the weight
+of $p^k$ to $p$ for each $k\ge2$. Relative to $W(p)$ this extra mass is
+\[
+  E(p)=\sum_{k\ge2}\frac{g(p)^{k-1}}{p^{k-1}k^{\theta+1}}
+  \le\frac{1}{2^{\theta+1}}\sum_{k\ge2}\Bigl(\frac\theta p\Bigr)^{k-1}
+  =\frac{\theta}{2^{\theta+1}(p-\theta)}\le\frac{\theta}{2p}.
+\]
+The last step holds because $u\mapsto\log\bigl(2^{u+1}(p-u)\bigr)$ is concave
+on $[0,1]$ and $2^{u+1}(p-u)\ge2p$ at both endpoints (using $p\ge2$).
+
+Now put $r=a/(a+c_0)=\ell_p/(\ell_p+\frac12)$. Convexity of $u\mapsto r^u$ gives
+$r^\theta\le1-\theta(1-r)$, and $1-r=1/(2\ell_p+1)$. Therefore
+\[
+  \frac{I_W(p)}{W(p)}\le r^\theta+\frac\theta{2p}
+  \le1-\frac{\theta}{2\ell_p+1}+\frac{\theta}{2p}=1-d_\theta(p).
+\]
+
+If $\alpha>\theta$, every normalized contribution above is multiplied by a
+factor $(\log m/\log n)^{\alpha-\theta}\le1$, so the bounds still hold. If
+$g(m)=0$, then $g(n)=0$ for every multiple $n$ of $m$, so
+$I_W(m)=W(m)=0$.
+\end{proof}
+
+\subsection{Proof of the prime estimates}
+
+\begin{proof}[Proof of \cref{thm:general-weight}]
+Suppose first that $A$ is finite. Let $D=\Div_V(A)$ with $V=\{2,3,\dots\}$,
+and let $\Q_D=D\cap\Pset$, the set of primes dividing members of $A$; the
+terminal vertices in $D$ are exactly $\Q_D$. \Cref{lem:budget} and
+\cref{lem:incoming} give
+\[
+  W(D\setminus\Q_D)\le W(D\setminus A)-\sum_{p\in\Q_D\setminus A}d_\theta(p)W(p).
+\]
+Every prime in $A$ lies in $\Q_D$, so cancelling the common terms gives
+$W(A)+\sum_{p\in\Q_D\setminus A}d_\theta(p)W(p)\le W(\Q_D)$. The primes of
+$\Q\setminus\Q_D$ are not in $A$, and adding $d_\theta(p)W(p)\le W(p)$ for
+each of them to both sides gives \eqref{eq:general-weight}.
+
+For infinite $A$, apply the finite case to $A\cap[2,N]$ and let $N\to\infty$.
+The term $W(A\cap[2,N])$ increases to $W(A)$, and the sum over missing primes
+converges to the sum for $A$ by dominated convergence, since it is bounded by
+the convergent series $W(\Q)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:small-z}]
+Take $g(n)=z^{\Omega(n)}$ and $\theta=\alpha=z$ in \cref{thm:general-weight}.
+For the final claim take $\Q=\Pset$. A primitive set that contains every prime
+cannot contain any composite number, so a primitive set $A\ne\Pset$ omits some
+prime, and its term in \eqref{eq:small-z} is positive.
+\end{proof}
+
+\subsection{Parameters slightly above one}
+
+When $\theta>1$ the bound $g(p^j)\le\theta$ used above fails for $j\ge2$. We
+isolate the contribution of higher prime powers instead.
+
+\begin{lemma}\label{lem:S-theta}
+For $1\le\theta\le6/5$,
+\[
+  S_\theta:=\sum_p\frac{\log p}{(p-1)(p-\theta)}<\frac32.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to take $\theta=6/5$. The function
+$F(x)=\log x/((x-1)(x-6/5))$ decreases for $x\ge17$. Every prime larger than
+$19$ lies in one of the progressions $23,29,35,\dots$ and $25,31,37,\dots$ of
+difference $6$, so comparing each term with an integral over the preceding
+interval of length $6$ gives
+\[
+  \sum_{p>19}F(p)\le\frac16\Bigl(\int_{17}^\infty F(x)\,dx+\int_{19}^\infty F(x)\,dx\Bigr).
+\]
+For $y\ge17$, since $x^2/((x-1)(x-6/5))$ decreases and
+$\int_y^\infty x^{-2}\log x\,dx=(\log y+1)/y$,
+\[
+  \int_y^\infty F(x)\,dx\le\frac{y(\log y+1)}{(y-1)(y-6/5)}.
+\]
+Now use the rational upper bounds $u_p$ for $\log p$ in \cref{tab:log-bounds};
+each follows from $\sum_{j=0}^{12}u_p^j/j!>p$, since the left side is less
+than $e^{u_p}$. Substituting,
+\[
+  S_{6/5}<\sum_{p\le19}\frac{u_p}{(p-1)(p-6/5)}
+  +\frac16\sum_{y\in\{17,19\}}\frac{y(u_y+1)}{(y-1)(y-6/5)}<\frac32.
+  \qedhere
+\]
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Rational upper bounds $u_p$ for $\log p$.}\label{tab:log-bounds}
+\begin{tabular}{c*{8}{c}}
+\toprule
+$p$ & 2 & 3 & 5 & 7 & 11 & 13 & 17 & 19\\
+$u_p$ & $7/10$ & $11/10$ & $13/8$ & $2$ & $5/2$ & $13/5$ & $3$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:up-to-six-fifths}
+Let $\Q$ be a set of primes and let $1\le\theta\le6/5$ and $\alpha\ge\theta$.
+Let $g$ be completely multiplicative with $0\le g(p)\le\theta$ for every prime
+$p$, and put $W(n)=g(n)/(n(\log n)^\alpha)$. Then every primitive set $A$
+whose members have all their prime factors in $\Q$ satisfies
+\begin{equation}\label{eq:up-to-six-fifths}
+  W(A)+\sum_{p\in\Q\setminus A}\frac{\theta}{25p}\,W(p)\le W(\Q).
+\end{equation}
+Consequently the primes are the unique maximizer of $f_z$ for $0<z\le6/5$.
+\end{theorem}
+
+\begin{proof}
+First let $\alpha=\theta$ and $g(m)>0$. Put $a=\log m$ and $x=a/c_0\ge2$. The
+weighted von Mangoldt series satisfies
+\begin{align*}
+  \cL_\theta(u)&:=\sum_{q\ge2}\frac{\theta^{\Omega(q)}\Lambda(q)}{q^{1+u}}
+  =\theta\cL(u)+\sum_p\frac{\theta(\theta-1)\log p}{(p^{1+u}-1)(p^{1+u}-\theta)}\\
+  &\le\theta\cL(u)+K_\theta e^{-4c_0u},\qquad K_\theta=\theta(\theta-1)S_\theta,
+\end{align*}
+because each denominator is at least $p^{2u}(p-1)(p-\theta)\ge4^u(p-1)(p-\theta)$.
+Since $g(q)\le\theta^{\Omega(q)}$, the gamma-integral argument of
+\cref{lem:incoming} now gives
+\[
+  R(m)\le\Bigl(\frac{a}{a+c_0}\Bigr)^\theta+K_\theta\frac{a^\theta}{(a+4c_0)^{\theta+1}}
+  =r^\theta+\frac{K_\theta}{c_0}\cdot\frac{x^\theta}{(x+4)^{\theta+1}},
+  \qquad r=\frac{x}{x+1}.
+\]
+We bound the two terms. Since $\theta-1\le1/5$, $S_\theta<3/2$ and $c_0>1/3$,
+we have $K_\theta/c_0\le9\theta/10$. By the mean value theorem,
+$1-r^\theta\ge\theta(1-r)r^{\theta-1}$, and $r\ge2/3$, so
+\[
+  1-r^\theta\ge\frac{\theta}{x+1}\Bigl(\frac23\Bigr)^{1/5}>\frac{9\theta}{10(x+1)},
+\]
+using $(9/10)^5<2/3$. Finally $x^\theta/(x+4)^{\theta+1}\le x/(x+4)^2$. Together,
+\begin{equation}\label{eq:Delta}
+  R(m)\le1-\theta\,\Delta(x),\qquad
+  \Delta(x)=\frac9{10}\Bigl(\frac1{x+1}-\frac{x}{(x+4)^2}\Bigr)
+  =\frac{9(7x+16)}{10(x+1)(x+4)^2}>0.
+\end{equation}
+This settles composite $m$.
+
+At a prime $p$ the extra mass from \eqref{eq:T} is now bounded by separating
+$k=2$ from $k\ge3$ and using $2^{\theta+1}\ge4$, $3^{\theta+1}\ge9$:
+\[
+  E(p)\le\frac{\theta}{4p}+\frac{\theta^2}{9p(p-\theta)}\le\theta\,e(p),\qquad
+  e(p)=\frac1{4p}+\frac{2}{15p(p-6/5)}.
+\]
+We claim that
+\begin{equation}\label{eq:Delta-claim}
+  \Delta(2\ell_p)-e(p)\ge\frac{1}{25p}.
+\end{equation}
+The function $\Delta$ is decreasing, since
+$\Delta'(x)=-9(14x^2+55x+68)/(10(x+1)^2(x+4)^3)<0$. For the six primes below
+$17$, \cref{tab:small-primes} lists integers $X_p\ge2\ell_p$ and the exact
+value of $\Delta(X_p)-e(p)-1/(25p)$; all are positive, which proves
+\eqref{eq:Delta-claim} for these primes. For $p\ge17$ we have
+$\ell_p\le\sqrt p$ (equality holds at $16$, and the derivative of the left
+side is smaller from there on). Put $u=\sqrt p\ge4$. Using $14u+16\ge14u$,
+$2u+1\le9u/4$ and $2u+4\le3u$,
+\[
+  \Delta(2u)\ge\frac{28}{45p},\qquad e(p)\le\frac5{12p},
+\]
+so $\Delta(2\ell_p)-e(p)\ge37/(180p)>1/(25p)$.
+
+\begin{table}[ht]
+\centering
+\caption{The small-prime cases of \eqref{eq:Delta-claim}.}\label{tab:small-primes}
+\begin{tabular}{c*{6}{c}}
+\toprule
+$p$ & 2 & 3 & 5 & 7 & 11 & 13\\
+$X_p$ & 2 & 4 & 6 & 6 & 8 & 8\\
+$\Delta(X_p)-e(p)-\frac1{25p}$ & $\frac{13}{600}$ & $\frac{31}{12960}$ &
+$\frac{953}{99750}$ & $\frac{2273}{76125}$ & $\frac{1811}{80850}$ & $\frac{1543}{57525}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combining \eqref{eq:Delta} and \eqref{eq:Delta-claim} gives
+$I_W(p)\le(1-\theta/(25p))W(p)$, while $I_W(m)\le W(m)$ at composite $m$. The
+cases $g(m)=0$ and $\alpha>\theta$ are handled as in \cref{lem:incoming}. The
+argument in the proof of \cref{thm:general-weight} now gives
+\eqref{eq:up-to-six-fifths}. With $g(n)=z^{\Omega(n)}$ and $\theta=\alpha=z$,
+the positive deficit at a missing prime gives uniqueness for $1\le z\le6/5$;
+\cref{thm:small-z} covers $z<1$.
+\end{proof}

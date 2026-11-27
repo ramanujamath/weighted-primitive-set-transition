@@ -1,0 +1,82 @@
+\section{The finite-error comparison}\label{app:finite}
+
+\begin{proof}[Proof of \cref{lem:comparisons}]
+The proof has two parts. Signed integrals give the comparisons for large
+integers and for sets avoiding $3$; bounds for finitely many terms then give
+the deficits relative to $P(z)$.
+
+\emph{Signed integrals.} Every interval $[a,b]$ used here lies in
+$[7/4,46/25]$ and has $b-a\le9/100$, so \cref{lem:origin} gives
+\[
+  (\log F_{a,b})'>\frac{(7/8)(2/3)(19/20)}{1-(7/8)(19/20)}-\frac{46}{25}\cdot\frac{41}{30}-\frac9{100}\cdot6=\frac{4643}{20250}>0
+\]
+on $[0,1/16]$; hence $F_{a,b}\ge1$ and $J_{a,b}\ge5/6$ there. Build the
+minorants of \cref{sec:grid} with $t_0=1/16$ and the data of
+\cref{tab:finite}. All five signed integrals are certified to be positive, and
+\cref{cor:certificate} proves part (1) and the inequalities \eqref{eq:cmp-V}
+and \eqref{eq:cmp-W}.
+
+\begin{table}[ht]
+\centering
+\caption{Parameters and sign changes for the finite-error certificates.}\label{tab:finite}
+\begin{tabular}{cccccc}
+\toprule
+$a$ & $b$ & $n_0$ & $\tau$ for $J$ & sign change ($F$, $\tau=1$) & sign change ($J$)\\
+\midrule
+$7/4$ & $46/25$ & $32$ & -- & $963/1024$ & --\\
+$183/100$ & $367/200$ & $4$ & $19/40$ & $1759/1024$ & $3227/2048$\\
+$367/200$ & $46/25$ & $4$ & $97/200$ & $3603/2048$ & $3229/2048$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Bounds for $G$ and $P$ on an interval.} Write $v=2-z$ and
+\[
+  x_z=\frac{922}{1000}v-\frac14v^2,\qquad y_z=\frac{923}{1000}v-\frac{39}{200}v^2,\qquad
+  \delta_z=\frac{z^2}{2(10^4-z)}.
+\]
+By \eqref{eq:EN} and \cref{lem:loggamma},
+\[
+  g^-(z)=\frac{E_{31}(z)}2\sum_{j=0}^{20}\frac{x_z^j}{j!}\le G(z)\le
+  \frac{E_{10^4}(z)}{2(1-\delta_z)}\Bigl(\sum_{j=0}^{40}\frac{y_z^j}{j!}+\frac{y_z^{41}}{41!}\cdot\frac{1}{1-y_z/42}\Bigr)=g^+(z).
+\]
+These are used only on $[7/4,46/25]$, where $x_z>0$ and $0<y_z<1$. By
+\eqref{eq:G-logderiv}, $G$ is increasing there, so $g^-(a)\le G(z)\le g^+(b)$
+for $a\le z\le b$. For the prime sum,
+\begin{equation}\label{eq:p-minus}
+  p^-(a,b)=\frac{a}{2\lambda^a}+\sum_{3\le p\le10^4}\frac{a}{p(\log p)^b}\le P(z)\qquad(a\le z\le b):
+\end{equation}
+the term at $2$ increases with $z$ because $\lambda<1$, and for the other
+primes $\log p>1$ allows the numerator and the exponent to be bounded
+separately.
+
+\emph{The error terms.} For $3\le n\le31$ let $I^-_{b,n}$ be the lower bound
+for $\int_0^\infty n^{-t}Z_b(1+t)^{-1}\,dt$ obtained from \eqref{eq:invZ} on the
+grid $t_j=j/512$, $1\le j\le6143$, exactly as in \cref{app:even}. For
+$a\le z\le b$, the definitions give
+\[
+  w_z(n)\le\frac{b^{\Omega(n)}}{n(\log n)^a},\qquad
+  G(z)V_z(n)\ge g^-(a)\,\frac{a^{\Omega(n)}\log n}{n}\,I^-_{b,n},
+\]
+so $(w_z(n)-G(z)V_z(n))_+\le e_{a,b}(n)$, where
+\[
+  e_{a,b}(n)=\Bigl(\frac{b^{\Omega(n)}}{n(\log n)^a}-g^-(a)\frac{a^{\Omega(n)}\log n}{n}I^-_{b,n}\Bigr)_+.
+\]
+The programs certify
+\[
+  p^-(a,b)-g^+(b)-\sum_{n=3}^{31}e_{a,b}(n)>\frac1{100}
+\]
+for each of the eleven intervals $[i/100,(i+1)/100]$ with $175\le i\le181$ and
+$[i/400,(i+1)/400]$ with $728\le i\le731$. These cover $[7/4,183/100]$, which
+proves part (2). (The smallest margin, about $0.0114$, occurs on the last
+interval.)
+
+\emph{The case $3\in A$.} For each row of \cref{tab:conditional} the same
+bounds certify
+\[
+  p^-(a,b)-g^+(b)>\frac1{200},\qquad
+  p^-(a,b)-\frac{b}{3(\log3)^a}-\frac{g^+(b)(1-a/3)}{\tau}>\frac1{50}.
+\]
+Since $w_z(3)\le b/(3(\log3)^a)$ and $1-z/3\le1-a/3$ for $a\le z\le b$, these
+imply \eqref{eq:cmp-PG} and \eqref{eq:cmp-three}.
+\end{proof}

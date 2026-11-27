@@ -1,0 +1,16 @@
+# Appendix A: Table 5 (transition window)
+[PASS] intervals cover [46/25, 2)
+[PASS] [46/25,369/200] F: integral > 1/25  (lower bound 0.041292; sign change at 923/512 (paper 923/512))
+[PASS] [46/25,369/200] J: integral > 1/1000  (lower bound 0.001508; sign change at 3207/2048 (paper 3207/2048))
+[PASS] [369/200,37/20] F: integral > 3/50  (lower bound 0.060144; sign change at 3785/2048 (paper 3785/2048))
+[PASS] [369/200,37/20] J: integral > 1/125  (lower bound 0.008914; sign change at 1635/1024 (paper 1635/1024))
+[PASS] [37/20,93/50] F: integral > 7/100  (lower bound 0.071196; sign change at 1919/1024 (paper 1919/1024))
+[PASS] [37/20,93/50] J: integral > 11/1000  (lower bound 0.011189; sign change at 1647/1024 (paper 1647/1024))
+[PASS] [93/50,47/25] F: integral > 9/100  (lower bound 0.096812; sign change at 1977/1024 (paper 1977/1024))
+[PASS] [93/50,47/25] J: integral > 17/1000  (lower bound 0.017001; sign change at 837/512 (paper 837/512))
+[PASS] [47/25,191/100] F: integral > 9/50  (lower bound 0.187288; sign change at 4327/2048 (paper 4327/2048))
+[PASS] [47/25,191/100] J: integral > 47/1000  (lower bound 0.047903; sign change at 1793/1024 (paper 1793/1024))
+[PASS] [191/100,2] F: integral > 29/100  (lower bound 0.297267; sign change at 2329/1024 (paper 2329/1024))
+[PASS] [191/100,2] J: integral > 3/50  (lower bound 0.060365; sign change at 1837/1024 (paper 1837/1024))
+
+failures: 0

@@ -1,0 +1,208 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+Throughout, $\N=\{1,2,3,\dots\}$ and $\Pset$ is the set of primes. A set
+$A\subseteq\{2,3,4,\dots\}$ is \emph{primitive} if no element of $A$ divides
+a different element of $A$. The empty set counts as primitive. The primes form
+a primitive set, and so does, for each $k\ge1$, the set
+\[
+  \Nk_k=\{n\in\N:\Omega(n)=k\}
+\]
+of integers with exactly $k$ prime factors; here $\Omega(n)$ is the number of
+prime factors of $n$ counted with multiplicity, so $\Omega(12)=3$ and
+$\Omega(1)=0$. We call $\Nk_k$ the \emph{$k$-th almost-prime layer}.
+
+All logarithms are natural. For a real parameter $z>0$ and an integer $n\ge2$
+we use the weight
+\[
+  w_z(n)=\frac{z^{\Omega(n)}}{n(\log n)^z},
+\]
+and for a set $A\subseteq\{2,3,\dots\}$ we write
+\[
+  f_z(A)=\sum_{a\in A}w_z(a),\qquad
+  U(z)=\sup\{f_z(A):A\text{ primitive}\}.
+\]
+All series in this paper have nonnegative terms, so their values in
+$[0,\infty]$ do not depend on the order of summation. The sum over the primes
+is
+\[
+  P(z)=f_z(\Pset)=\sum_{p}\frac{z}{p(\log p)^z},
+\]
+where here and below $p$ always denotes a prime.
+
+The case $z=1$ is classical. Erd\H{o}s conjectured that $f_1(A)\le f_1(\Pset)$
+for every primitive set $A$; Lichtman proved this \cite{Lichtman}. Kucheriaviy
+\cite{Kucheriaviy} introduced the parameter $z$ and studied the whole family.
+Two of his results are central here. First, $U(z)$ is finite for $0<z<2$ and
+bounded on compact subintervals \cite[Theorem~3]{Kucheriaviy}. Second, the
+almost-prime layers have a limiting weight \cite[Theorem~2]{Kucheriaviy}:
+\begin{equation}\label{eq:layer-limit}
+  \lim_{k\to\infty} f_z(\Nk_k)=G(z)\qquad(0<z<2),
+\end{equation}
+where
+\begin{equation}\label{eq:G}
+  G(z)=\frac{1}{\Gamma(1+z)}\prod_{p}\frac{(1-1/p)^z}{1-z/p}
+\end{equation}
+and $\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\,dt$ is the gamma function. The
+product converges to a positive number, uniformly for $z$ in any compact
+subinterval $J$ of $(0,2)$, because the logarithm of the factor at $p$ is
+$O_J(p^{-2})$. (A subscript on $O$ lists what the implied constant may depend
+on.) Since every layer is primitive, both $P(z)$ and $G(z)$ are lower bounds
+for $U(z)$.
+
+Kucheriaviy asked whether $U$ is continuous, and conjectured that $U(z)=P(z)$
+for $0<z\le1$ \cite[Section~1.5]{Kucheriaviy}. Alexeev and coauthors
+\cite{AlexeevEtAl} gave a new proof of Lichtman's theorem by sending ``mass''
+from each integer to its divisors along weighted paths; we use weighted
+versions of these \emph{divisibility flows} throughout.
+
+\subsection{Results}
+
+We determine $U$ on the whole interval $(0,2)$: it is the larger of $P$ and
+$G$, and the two functions cross exactly once. To say precisely what happens
+to maximizing sets, we need one more quantity.
+
+\paragraph{Avoidance probabilities.}
+For a finite set $S\subseteq\N$ let $\lcm(S)$ be its least common multiple,
+with $\lcm(\emptyset)=1$. For $0<z<2$ and a finite set
+$B\subseteq\{2,3,\dots\}$ put
+\begin{equation}\label{eq:kappa}
+  \kappa_z(B)=\sum_{S\subseteq B}(-1)^{|S|}\,\frac{z^{\Omega(\lcm S)}}{\lcm S}.
+\end{equation}
+This number is a probability. For every prime $p$ dividing some member of $B$,
+choose independently a random exponent $e_p\ge0$ with
+$\Pr(e_p\ge k)=(z/p)^k$ for $k\ge0$, and form the random integer
+$Y=\prod_p p^{e_p}$. Then $\Pr(d\mid Y)=z^{\Omega(d)}/d$ for every $d$ built
+from these primes, and inclusion--exclusion shows that $\kappa_z(B)$ is the
+probability that \emph{no} member of $B$ divides $Y$. In particular
+$0<\kappa_z(B)\le1$ (the outcome $Y=1$ has positive probability), and
+$\kappa_z(B)$ can only decrease when $B$ grows. For an arbitrary set
+$A\subseteq\{2,3,\dots\}$ we may therefore define
+\[
+  \kappa_z(A)=\lim_{N\to\infty}\kappa_z\bigl(A\cap[2,N]\bigr)\in[0,1].
+\]
+For example $\kappa_z(\emptyset)=1$, $\kappa_z(\{3\})=1-z/3$, and
+$\kappa_z(\Pset)=\prod_p(1-z/p)=0$.
+
+\paragraph{The augmented functional.} For a primitive set $A$ put
+\[
+  H_z(A)=f_z(A)+G(z)\,\kappa_z(A).
+\]
+The second term is the weight that almost-prime layers can still contribute
+once the multiples of members of $A$ are removed from them (see
+\cref{prop:core} below). Thus $H_z(\emptyset)=G(z)$ and $H_z(\Pset)=P(z)$.
+
+\paragraph{Local convergence.} A sequence of sets $A_j\subseteq\N$
+\emph{converges locally} to $A$ if for every integer $n$ the statement
+``$n\in A_j$'' is eventually true or eventually false, in agreement with
+``$n\in A$''. Equivalently, for every $N$ the sets $A_j\cap[1,N]$ are
+eventually equal to $A\cap[1,N]$. Any sequence of sets has a locally
+convergent subsequence (choose the memberships of $1,2,3,\dots$ one at a time
+and take a diagonal subsequence), and a local limit of primitive sets is
+primitive. For example, the layers $\Nk_k$ converge locally to $\emptyset$.
+
+For a function $F$ of a real variable, $D^-F$ and $D^+F$ denote its left and
+right derivatives.
+
+\begin{theorem}\label{thm:main}
+For every $0<z<2$ the functional $H_z$ attains its maximum over primitive sets,
+and
+\[
+  U(z)=\max_{A\text{ primitive}}H_z(A)=\max\{P(z),G(z)\}.
+\]
+The equation $P(z)=G(z)$ has exactly one solution $\beta$ in $(0,2)$, and
+$46/25<\beta<37/20$. The maximizers of $H_z$ are as listed in
+\cref{tab:maximizers}.
+
+\begin{table}[ht]
+\centering
+\caption{The primitive sets $A$ with $H_z(A)=U(z)$.}\label{tab:maximizers}
+\begin{tabular}{cc}
+\toprule
+parameter & maximizers of $H_z$\\
+\midrule
+$0<z<\beta$ & $\Pset$\\
+$z=\beta$ & $\Pset$ and $\emptyset$\\
+$\beta<z<2$ & $\emptyset$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consequently the primes are the only primitive set with $f_z(A)=U(z)$ when
+$0<z\le\beta$, and no primitive set has $f_z(A)=U(z)$ when $\beta<z<2$. The
+function $U$ is locally Lipschitz on $(0,2)$, real analytic on $(0,\beta)$ and
+on $(\beta,2)$, and has a corner at $\beta$:
+\[
+  D^-U(\beta)=P'(\beta),\qquad D^+U(\beta)=G'(\beta),\qquad
+  G'(\beta)-P'(\beta)>3P(\beta)>0.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:limits}
+Fix $0<z<2$, and let $(A_j)$ be primitive sets with $f_z(A_j)\to U(z)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $z<\beta$, then $A_j\to\Pset$ locally.
+\item If $z>\beta$, then $A_j\to\emptyset$ locally.
+\item If $z=\beta$, every locally convergent subsequence has limit $\Pset$ or
+$\emptyset$, and both limits occur: take $A_j=\Pset$, or $A_j=\Nk_j$.
+\end{enumerate}
+\end{corollary}
+
+In particular $U$ is continuous, which answers Kucheriaviy's question, and
+$U=P$ on $(0,1]$, which confirms his conjecture; in fact $U=P$ on the longer
+interval $(0,\beta]$.
+
+The functional $H_z$ is more than a device for the proof. It records exactly
+how much weight can be gained from integers beyond any fixed point: by
+\cref{thm:usc}, $H_z(A)$ is the limit, as $N\to\infty$, of the largest value of
+$f_z(C)$ over primitive sets $C$ that agree with $A$ on $[2,N]$. In technical
+terms, $H_z$ is the smallest upper semicontinuous function on the space of
+primitive sets that lies above $f_z$. The upper bound behind this rests on an
+estimate (\cref{thm:restricted-tail}) for the largest weight of a primitive set
+of large integers none of which is a multiple of a member of a fixed finite
+set $B$; the answer is $G(z)\kappa_z(B)$ up to an error $O(1/\log x)$ that is
+uniform for $z$ in compact subintervals of $(0,2)$.
+
+\subsection{Outline of the proof}
+
+\Cref{sec:flows} sets up divisibility flows and the single counting identity
+(\cref{lem:budget}) from which all our upper bounds follow.
+
+\Cref{sec:primes} shows that removing a prime from a primitive set costs a
+definite amount of weight when $z\le6/5$. The argument follows Alexeev and
+coauthors \cite{AlexeevEtAl} with weights $z^{\Omega(n)}$, and adds a separate
+estimate for prime powers when $z>1$.
+
+\Cref{sec:tails} constructs, for each $z$ and each finite set $B$, an
+\emph{invariant weight}: a function on the integers that is carried unchanged
+by the flow. Comparing it with $w_z$ gives the restricted-tail estimate.
+
+\Cref{sec:augmented} combines that estimate with a matching construction from
+almost-prime layers. The result is that $U(z)=\max H_z$, that $U$ is
+continuous, and that the maximizers of $H_z$ are exactly the possible local
+limits of maximizing sequences. The same holds when finitely many memberships
+are prescribed, for instance when $2$ is required to be in, or out of, the
+set.
+
+\Cref{sec:classification} identifies the maximizers. For sets containing $2$
+an estimate of Kucheriaviy for odd primes shows that the primes are best. For
+sets omitting $2$ we compare $w_z$ with the invariant weights on three ranges
+of $z$; the comparisons reduce to finitely many explicit inequalities between
+integrals, which are proved in \cref{app:method,app:euler,app:even,app:finite}.
+
+\subsection{Further notation}
+
+For a nonnegative function $E$, the statement $F=O_{B,J}(E)$ means that
+$|F|\le cE$ for a constant $c$ that depends only on $B$ and $J$; $F\ll E$ means
+$F\le cE$, and $F\sim E$ means $F/E\to1$. We write $x_+=\max\{x,0\}$. Empty
+sums are $0$ and empty products are $1$. $\Lambda$ is the von Mangoldt
+function: $\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, and $\Lambda(n)=0$
+otherwise. A \emph{prime power} means $p^j$ with $j\ge1$. $\Pr$ and $\E$ denote
+probability and expectation. $\pi(x)$ is the number of primes up to $x$,
+$\zeta(s)=\sum_{n\ge1}n^{-s}$ for $s>1$ is the Riemann zeta function,
+$\gamma=\lim_{N\to\infty}(\sum_{j\le N}1/j-\log N)$ is Euler's constant, and
+$\psi=\Gamma'/\Gamma$.
+
+Theorem numbers in citations of \cite{Kucheriaviy} refer to its arXiv version
+\cite{Kucheriaviy}; the same reference lists the journal publication.

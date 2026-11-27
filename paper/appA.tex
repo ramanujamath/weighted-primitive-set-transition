@@ -1,0 +1,207 @@
+\section{Certified integral comparisons}\label{app:method}
+
+The comparisons in \cref{sec:classification} reduce to finitely many explicit
+inequalities. This appendix explains how they are reduced and certified, and
+proves \cref{lem:window-cmp}. \Cref{app:euler,app:even,app:finite} reuse the
+same tools.
+
+\subsection{How the inequalities are verified}\label{sec:arith}
+
+Every inequality below is checked by the programs in the accompanying
+repository (see the Statements and Declarations). Rational identities and
+inequalities are checked exactly. Every other quantity is enclosed in an
+interval whose endpoints are decimal numbers with $40$ significant digits:
+lower endpoints are computed with rounding towards $-\infty$ and upper
+endpoints with rounding towards $+\infty$. The natural logarithm and the
+exponential function of Python's \texttt{decimal} module are correctly rounded
+(error at most half a unit in the last place); their results are widened by
+two units in the last place before use. Powers $x^y$ with $x>0$ are computed as
+$\exp(y\log x)$ with the same widening. A comparison is accepted only if the
+two enclosures are disjoint and in the required order. Thus every accepted
+inequality is proved.
+
+\subsection{A lower bound that keeps finitely many Euler factors}\label{sec:retained}
+
+Let $\Pset_{31}$ be the set of primes up to $31$. For $t\ge0$ put
+\[
+  x_p(t)=p^{-t},\qquad R(t)=2t+2^{-t},\qquad
+  \Phi(t)=\frac1{R(t)}\prod_{\substack{p\in\Pset_{31}\\p>2}}\frac{p-1}{p-x_p(t)}.
+\]
+For $1\le a\le b\le2$ with $a<2$ define
+\[
+  F_{a,b}(t)=\Phi(t)^b\prod_{p\in\Pset_{31}}\frac{p-a\,x_p(t)}{p-a},\qquad
+  J_{a,b}(t)=F_{a,b}(t)\,\frac{3-b}{3-b\,x_3(t)}.
+\]
+All factors are positive, $F_{a,b}(0)=1$, and $0<\Phi(t)\le1$ (because $R\ge1$
+and $x_p\le1$).
+
+For $t>0$, convexity of $x\mapsto x^{-1-t}$ gives
+$(2k+1)^{-1-t}\le\frac12\int_{2k}^{2k+2}x^{-1-t}\,dx$, so
+\[
+  \bigl(1-2^{-1-t}\bigr)\zeta(1+t)=\sum_{n\text{ odd}}n^{-1-t}
+  \le1+\frac12\int_2^\infty x^{-1-t}\,dx=\frac{R(t)}{2t}.
+\]
+For $1\le z<2$ the local factor $u\mapsto(1-u)^z/(1-zu)$ of $E_z$ is
+nondecreasing on $(0,1/z)$; its logarithmic derivative is
+$z(z-1)u/((1-u)(1-zu))\ge0$. In the ratio $E_z(1)/E_z(1+t)$ we keep the
+factors with $p\in\Pset_{31}$ and bound the others below by $1$. Combined with
+the bound for $\zeta$, the factor at $p=2$ cancels against $1-2^{-1-t}$, and
+we obtain
+\[
+  \frac{E_z(1)}{Z_z(1+t)}=\frac{E_z(1)}{\zeta(1+t)^zE_z(1+t)}
+  \ge t^z\,\Phi(t)^z\prod_{p\in\Pset_{31}}\frac{p-z\,x_p(t)}{p-z}.
+\]
+If $a\le z\le b$, then $\Phi^z\ge\Phi^b$ because $\Phi\le1$, and
+$(p-zx_p)/(p-z)$ is nondecreasing in $z$ (its derivative in $z$ is
+$p(1-x_p)/(p-z)^2$). Since $G(z)=E_z(1)/\Gamma(1+z)$, \eqref{eq:V-ratio} gives,
+with $L=\log n$,
+\begin{equation}\label{eq:retained}
+  \frac{G(z)V_z(n)}{w_z(n)}\ge\frac{L^{z+1}}{\Gamma(z+1)}\int_0^\infty e^{-Lt}t^zF_{a,b}(t)\,dt
+  \qquad(1\le a\le z\le b,\ z<2).
+\end{equation}
+For $B=\{3\}$ and $3\nmid n$, the event in \cref{lem:avoid} is just
+$Y_{3,s}=0$, so $h_{z,\{3\}}(1+t,n)=(3-z)/(3-zx_3(t))$ exactly. This is
+nonincreasing in $z$, so the same argument with \eqref{eq:W} gives
+\eqref{eq:retained} for $G(z)W_{z,\{3\}}(n)/w_z(n)$ with $J_{a,b}$ in place of
+$F_{a,b}$.
+
+\subsection{One change of sign}
+
+\begin{lemma}\label{lem:signchange}
+Let $L_0>0$ and $b>0$. Suppose that $\phi$ vanishes on an interval $[0,t_0]$
+with $t_0>0$, that $\phi\ge0$ on $(t_0,s_*)$ and $\phi\le0$ on $(s_*,\infty)$
+for some $s_*$, and that the integrals below converge absolutely. If
+$\int_0^\infty e^{-L_0t}t^b\phi(t)\,dt>0$, then
+\[
+  \int_0^\infty e^{-Lt}t^z\phi(t)\,dt>0\qquad(0<z\le b,\ L\ge L_0).
+\]
+\end{lemma}
+
+\begin{proof}
+The function $g(t)=t^{z-b}e^{-(L-L_0)t}$ is positive and nonincreasing. On
+each side of $s_*$ the sign of $\phi$ gives $g(t)\phi(t)\ge g(s_*)\phi(t)$.
+Integrate against $e^{-L_0t}t^b$.
+\end{proof}
+
+\begin{corollary}\label{cor:certificate}
+Let $1\le a\le b\le2$ with $a<2$, let $\tau>0$ and $n_0\ge2$, and let $\phi$ be
+as in \cref{lem:signchange} with $\phi\le F_{a,b}-\tau$ on $(0,\infty)$. If
+$\int_0^\infty n_0^{-t}t^b\phi(t)\,dt>0$, then $G(z)V_z(n)>\tau\,w_z(n)$ for
+all $z\in[a,b]$ with $z<2$ and all $n\ge n_0$. The same holds with $J_{a,b}$
+and $W_{z,\{3\}}$ in place of $F_{a,b}$ and $V_z$, for $n\ge n_0$ with
+$3\nmid n$.
+\end{corollary}
+
+\begin{proof}
+Since $L^{z+1}\Gamma(z+1)^{-1}\int_0^\infty e^{-Lt}t^z\,dt=1$,
+\eqref{eq:retained} gives
+\[
+  \frac{G(z)V_z(n)}{w_z(n)}-\tau\ge\frac{L^{z+1}}{\Gamma(z+1)}\int_0^\infty e^{-Lt}t^z\bigl(F_{a,b}(t)-\tau\bigr)dt
+  \ge\frac{L^{z+1}}{\Gamma(z+1)}\int_0^\infty e^{-Lt}t^z\phi(t)\,dt,
+\]
+which is positive by \cref{lem:signchange} with $L_0=\log n_0$.
+\end{proof}
+
+\subsection{Near the origin}
+
+The minorants $\phi$ are taken to be zero on an initial interval, so we need
+$F_{a,b}\ge\tau$ there. The following estimate suffices.
+
+\begin{lemma}\label{lem:origin}
+Let $1\le a\le b\le2$ with $a<2$. For $0\le t\le1/16$,
+\[
+  \bigl(\log F_{a,b}\bigr)'(t)\ge\frac{(a/2)(2/3)(19/20)}{1-(a/2)(19/20)}-\frac{41}{30}\,b-6(b-a).
+\]
+Moreover $(3-b)/(3-bx_3(t))\ge5/6$ there.
+\end{lemma}
+
+\begin{proof}
+On $[0,1/16]$ we have $x_2>19/20$ and $x_3>9/10$, $R\ge1$, and
+$R'=2-2^{-t}\log2\le2-(19/20)(2/3)=41/30$, using $\log2>2/3$. Recall
+$x_p'=-x_p\log p$. The factor at $p=2$ of the product contributes
+$(a/2)x_2\log2/(1-(a/2)x_2)$, which is at least the first term. The term
+$-bR'/R$ is at least $-41b/30$. For an odd prime $p\le31$ the two factors
+involving $p$ contribute
+\[
+  \frac{x_p\log p}{p}\Bigl(\frac{a}{1-ax_p/p}-\frac{b}{1-x_p/p}\Bigr)
+  \ge-(b-a)\frac{p\log p}{(p-2)(p-1)},
+\]
+because, with $y=x_p/p\le1/p$, the numerator of
+$a/(1-ay)-b/(1-y)$ is $(a-b)+ay(b-1)\ge a-b$, and $(1-ay)(1-y)\ge(1-2/p)(1-1/p)$
+since $a<2$. The sum of $p\log p/((p-2)(p-1))$ over odd $p\le31$ is less than
+$6$, even after replacing $\log p$ by $2$ for $p=3,5,7$, by $3$ for
+$p=11,13,17,19$, and by $4$ for $p=23,29,31$. Finally
+$(3-b)/(3-bx_3)\ge1/(3-2\cdot9/10)=5/6$ for $b\le2$.
+\end{proof}
+
+\subsection{Grid minorants}\label{sec:grid}
+
+Fix $a,b$ as above, a threshold $\tau$, a base $n_0\in\{4,32\}$, a starting
+point $t_0$, and put $M=2048$, $t_{\max}=12$ and $t_j=j/M$. Enclosures of
+$x_p(t_j)$ are computed by repeated multiplication with an enclosure of
+$p^{-1/M}$. On the cell $[t_j,t_{j+1}]$ the function $R$ is increasing and
+each $x_p$ is decreasing, so with $\underline x$ and $\overline x$ denoting
+lower and upper endpoints,
+\begin{align*}
+  \Phi_j^-&=\frac{1}{2t_{j+1}+\overline x_2(t_{j+1})}\prod_{\substack{p\in\Pset_{31}\\p>2}}\frac{p-1}{p-\underline x_p(t_{j+1})},\qquad
+  Q_j^-=\prod_{p\in\Pset_{31}}\frac{p-a\,\overline x_p(t_j)}{p-a},\\
+  F_j^-&=(\Phi_j^-)^bQ_j^-,\qquad
+  J_j^-=F_j^-\,\frac{3-b}{3-b\,\underline x_3(t_{j+1})}
+\end{align*}
+are lower bounds for $F_{a,b}$ and $J_{a,b}$ on the whole cell.
+
+Let $X$ be $F$ or $J$. Define the step function $\phi_X$ to be $0$ on
+$[0,t_0]$. On the cells after $t_0$, set $\phi_X=X_j^--\tau$ on each cell up
+to the first cell where this number is negative, and
+$\phi_X=\min\{X_j^--\tau,0\}$ from that cell on. Put $\phi_X=-\tau$ for
+$t\ge t_{\max}$. Provided $X\ge\tau$ on $[0,t_0]$, we have $\phi_X\le X-\tau$
+on $(0,\infty)$, and $\phi_X$ changes sign once. The \emph{sign change} reported in the tables is
+the left end of the first negative cell.
+
+To bound $\int_0^\infty n_0^{-t}t^b\phi_X(t)\,dt$ from below we use, on each
+cell,
+\[
+  \frac1M\,\underline x_{n_0}(t_{j+1})\,t_j^b\le\int_{t_j}^{t_{j+1}}n_0^{-t}t^b\,dt
+  \le\frac1M\,\overline x_{n_0}(t_j)\,t_{j+1}^b,
+\]
+the lower bound for cells with nonnegative coefficient and the upper bound
+for cells with negative coefficient. Since $b\le2$ and $t_{\max}\ge1$, the
+part beyond $t_{\max}$ is at least
+\[
+  -\tau\,n_0^{-t_{\max}}\Bigl(\frac{t_{\max}^2}{\lambda_0}+\frac{2t_{\max}}{\lambda_0^2}+\frac2{\lambda_0^3}\Bigr),
+\]
+where $\lambda_0$ is a lower bound for $\log n_0$ (one may take
+$\lambda_0=1386294/10^6$ for $n_0=4$ and $\lambda_0=3465735/10^6$ for
+$n_0=32$).
+
+\subsection{Proof of \texorpdfstring{\cref{lem:window-cmp}}{Lemma 6.6}}
+
+Take $n_0=4$, $t_0=1/16$, and let $[a,b]$ run through the six intervals of
+\cref{tab:window}, which cover $[46/25,2)$. For these intervals $a\ge46/25$,
+$b\le2$ and $b-a\le4/25$, so \cref{lem:origin} gives
+\[
+  (\log F_{a,b})'>\frac{(46/50)(2/3)(19/20)}{1-(46/50)(19/20)}-2\cdot\frac{41}{30}-\frac4{25}\cdot6>0
+\]
+on $[0,1/16]$. Hence $F_{a,b}\ge1$ there, and $J_{a,b}\ge5/6>1/2$ there. With
+$\tau=1$ for $F$ and $\tau=1/2$ for $J$, the construction of \cref{sec:grid}
+gives the certified lower bounds in \cref{tab:window}; all are positive.
+\Cref{cor:certificate} then proves both comparisons of \cref{lem:window-cmp}.
+
+\begin{table}[ht]
+\centering
+\caption{Certificates for the transition window ($n_0=4$). The last two
+columns are strict lower bounds for $\int_0^\infty4^{-t}t^b\phi_X(t)\,dt$.}
+\label{tab:window}
+\begin{tabular}{cccccc}
+\toprule
+$a$ & $b$ & sign change ($F$) & sign change ($J$) & $F$, $\tau=1$ & $J$, $\tau=\frac12$\\
+\midrule
+$46/25$ & $369/200$ & $923/512$ & $3207/2048$ & $4/100$ & $1/1000$\\
+$369/200$ & $37/20$ & $3785/2048$ & $1635/1024$ & $6/100$ & $8/1000$\\
+$37/20$ & $93/50$ & $1919/1024$ & $1647/1024$ & $7/100$ & $11/1000$\\
+$93/50$ & $47/25$ & $1977/1024$ & $837/512$ & $9/100$ & $17/1000$\\
+$47/25$ & $191/100$ & $4327/2048$ & $1793/1024$ & $18/100$ & $47/1000$\\
+$191/100$ & $2$ & $2329/1024$ & $1837/1024$ & $29/100$ & $60/1000$\\
+\bottomrule
+\end{tabular}
+\end{table}

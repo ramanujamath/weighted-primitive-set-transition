@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\Nk}{\mathcal{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\DeclareMathOperator{\supp}{supp}
+
+\title{A unique transition in weighted primitive-set sums}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set of integers greater than one is \emph{primitive} if no member divides
+another. For $0<z<2$ we determine the largest possible value of
+\[
+  \sum_{a\in A}\frac{z^{\Omega(a)}}{a(\log a)^{z}}
+\]
+over primitive sets $A$, where $\Omega(a)$ is the number of prime factors of
+$a$ counted with multiplicity. The answer is the larger of two explicit
+functions of $z$: the sum $P(z)$ over the primes, and the limit $G(z)$ of the
+sums over the integers with exactly $k$ prime factors as $k\to\infty$. The two
+functions cross exactly once, at a number $\beta$ with
+$46/25<\beta<37/20$ (numerically $\beta\approx1.8428$). For $z\le\beta$ the
+primes form the only primitive set attaining the maximum; for $z>\beta$ no
+primitive set attains it, and the supremum is only approached by sets of
+integers with many prime factors. As a function of $z$ the supremum is real
+analytic except for a corner at $\beta$.
+
+On the way we prove a sharp bound for the part of the sum carried by large
+integers that avoid the multiples of a fixed finite set. This turns the
+supremum into an attained maximum of a slightly enlarged functional and
+describes every possible limit of a maximizing sequence of sets. The proofs
+use weighted versions of the divisibility flows of Alexeev et al.; the
+remaining numerical inequalities are verified with exact rational and
+outward-rounded interval arithmetic by programs that accompany the paper.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B83;
+Secondary 11N37, 06A07.
+
+\noindent\textbf{Keywords.} Primitive sets, Erd\H{o}s sums, divisibility
+flows, extremal problems, almost primes.
+
+\input{sec1-intro}
+\input{sec2-flows}
+\input{sec3-primes}
+\input{sec4-tails}
+\input{sec5-augmented}
+\input{sec6-classification}
+\appendix
+\input{appA}
+\input{appB}
+\input{appC}
+\input{appD}
+\input{backmatter}
+\end{document}

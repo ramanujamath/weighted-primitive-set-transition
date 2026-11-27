@@ -1,0 +1,92 @@
+\section{Euler-product and prime-sum bounds}\label{app:euler}
+
+\subsection{Tools}
+
+\paragraph{Truncated Euler products.} For $N\ge2$ put
+\[
+  E_N(z)=\prod_{p\le N}\frac{(1-1/p)^z}{1-z/p},\qquad
+  \delta_N(z)=\frac{z^2}{2(N-z)}.
+\]
+For $1\le z<2$ the logarithm of the factor at $p$ is
+$\sum_{k\ge2}(z^k-z)p^{-k}/k$, which lies between $0$ and $z^2/(2p(p-z))$.
+Summing over $p>N$ and comparing with $\sum_{n>N}(n-z)^{-2}\le1/(N-z)$,
+\begin{equation}\label{eq:EN}
+  0\le\log\frac{\Gamma(1+z)G(z)}{E_N(z)}\le\delta_N(z),\qquad\text{so}\qquad
+  \frac{E_N(z)}{\Gamma(1+z)}\le G(z)\le\frac{E_N(z)}{\Gamma(1+z)(1-\delta_N(z))}.
+\end{equation}
+
+\paragraph{The tail of the prime sum.} Rosser and Schoenfeld
+\cite[(3.6)]{RosserSchoenfeld} proved $\pi(x)<c_{\mathrm{RS}}\,x/\log x$ for
+$x>1$, with $c_{\mathrm{RS}}=62753/50000$. Partial summation with the
+decreasing function $x\mapsto z/(x(\log x)^z)$ gives, for $z>0$,
+\begin{equation}\label{eq:prime-tail}
+  \sum_{p>N}w_z(p)\le-\frac{z\,\pi(N)}{N(\log N)^z}
+  +c_{\mathrm{RS}}\Bigl((\log N)^{-z}+\frac{z^2}{z+1}(\log N)^{-z-1}\Bigr).
+\end{equation}
+We use $N=10^4$.
+
+\paragraph{Gamma and Euler's constant.} Let $H_n=\sum_{j\le n}1/j$. The
+classical bounds $1/(2(n+1))<H_n-\log n-\gamma<1/(2n)$ with $n=100$ give
+$577/1000<\gamma<578/1000$. Since $\psi(3)=3/2-\gamma$, this gives
+$922/1000<\psi(3)<923/1000$.
+
+\begin{lemma}\label{lem:loggamma}
+Put $v=2-z$. Then
+\begin{align}
+  \log\Gamma(1+z)&\ge\log2-\tfrac{923}{1000}v+\tfrac{39}{200}v^2&&(6/5\le z<2),\label{eq:lg-lower}\\
+  \log\Gamma(1+z)&\le\log2-\tfrac{922}{1000}v+\tfrac14v^2&&(7/4\le z<2).\label{eq:lg-upper}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Taylor's formula with integral remainder reads
+$\log\Gamma(3-v)=\log2-v\psi(3)+\int_0^v(v-t)\psi'(3-t)\,dt$. The function
+$\psi'(x)=\sum_{j\ge0}(x+j)^{-2}$ is decreasing, and
+$\psi'(3)=\sum_{j\ge3}j^{-2}>\sum_{j=3}^{10}j^{-2}+1/11>39/100$, which gives
+\eqref{eq:lg-lower}. For $z\ge7/4$ the argument $3-t$ stays at least $11/4$,
+and $\psi'(x)\le x^{-2}+x^{-1}\le60/121<1/2$ for $x\ge11/4$, which gives
+\eqref{eq:lg-upper}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:window-values}}{Lemma 6.7}}
+
+\emph{Lower bounds.} Since $\log\Gamma$ is convex, $\Gamma(2)=1$ and
+$\Gamma(3)=2$, we have $\Gamma(1+z)\le2^{z-1}$ for $1\le z\le2$. Keeping only
+the Euler factors at $2,3,5$ (all factors are at least $1$ for $z\ge1$),
+\[
+  G(z)\ge\frac{2(2/15)^z}{(1-z/2)(1-z/3)(1-z/5)}.
+\]
+The logarithmic derivative of the right side is
+$\log(2/15)+\sum_{p\in\{2,3,5\}}1/(p-z)>-3+25/4>0$ for $z\ge46/25$, so the
+right side is increasing, and at $z=46/25$ it exceeds $5/2$ (compare
+twenty-fifth powers). Also $\log3>109/100$ and
+$109^{46}\cdot6^{25}>100^{46}\cdot7^{25}$, so $(\log3)^z\ge(\log3)^{46/25}>7/6$.
+
+\emph{The endpoint $37/20$.} The terms $p\le10^4$ of $P(37/20)$ together with
+\eqref{eq:prime-tail} give $P(37/20)<139/50$. Keeping the Euler factors for
+$p\le97$ and using $\Gamma(1+z)\le2^{z-1}$ gives $G(37/20)>139/50$.
+
+\emph{The endpoint $46/25$.} Convexity of $\log\Gamma$ and its tangent line at
+$3$ give $\log\Gamma(1+46/25)\ge\log2-\frac4{25}\psi(3)$, so
+\[
+  \frac1{\Gamma(1+46/25)}<\frac12\exp\Bigl(\frac{93}{100}\cdot\frac4{25}\Bigr)<\frac{1161}{2000}.
+\]
+With \eqref{eq:EN} for $N=10^4$,
+\[
+  G(46/25)<\frac{1161\,E_N(46/25)}{2000\,(1-\delta_N(46/25))}<\frac{1369}{500}
+  <\sum_{p\le10^4}w_{46/25}(p)<P(46/25).
+\]
+
+\emph{Monotonicity.} Termwise differentiation is valid on compact subintervals
+of $(1,2)$. Since $\log\log p\ge\log\log2$ for every prime,
+\[
+  \frac{P'(z)}{P(z)}\le\frac1z-\log\log2<\frac1z+\frac12.
+\]
+For the Euler product, the terms $\log(1-1/p)+1/(p-z)$ at odd primes are
+positive when $z\ge1$, and $\psi(1+z)\le\psi(3)<1$, $\log2<1$, so
+\begin{equation}\label{eq:G-logderiv}
+  \frac{G'(z)}{G(z)}=-\psi(1+z)+\sum_p\Bigl(\log\Bigl(1-\frac1p\Bigr)+\frac1{p-z}\Bigr)>\frac1{2-z}-2.
+\end{equation}
+For $46/25\le z<2$ this gives
+$(\log(G/P))'>\frac{25}4-2-\frac{25}{46}-\frac12=\frac{295}{92}>3$.
+\qed
